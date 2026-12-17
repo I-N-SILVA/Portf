@@ -1,0 +1,10 @@
+Gumpli: Good stuff sticks.
+
+This silent 25-second Mac demo uses sample clipboard content.
+1. Recover: search History for a frequently used reply and open its preview.
+2. Keep: save the reply into the Everyday Pack.
+3. Reach: keep it close on the Quick Shelf.
+4. Personalise: give the Pack a cover and a little personality.
+
+Gumpli is in private Mac alpha. The demo is a product preview, not a guarantee
+that every release or planned platform is available today.
