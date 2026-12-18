@@ -121,6 +121,7 @@ function Card({ p, i, count, progress, still, ground }: {
 /** The visit button, set into a corner cut out of the card. */
 function Visit({ p, ground }: { p: Project; ground: string }) {
   const R = 18;
+  const external = /^https?:/.test(p.url);
   const corner = (
     <svg aria-hidden width={R} height={R} viewBox={`0 0 ${R} ${R}`} className="block" style={{ color: ground }}>
       <path d={`M${R} 0 V${R} H0 A${R} ${R} 0 0 0 ${R} 0 Z`} fill="currentColor" />
@@ -133,9 +134,9 @@ function Visit({ p, ground }: { p: Project; ground: string }) {
       <a
         href={p.url}
         {...track("work-open", { project: p.name, view: "desktop" })}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Visit ${p.name} at ${host(p.url)} (opens in a new tab)`}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        aria-label={external ? `Visit ${p.name} at ${host(p.url)} (opens in a new tab)` : `Open ${p.name}`}
         className="group flex items-center gap-4 rounded-tl-[20px] py-3 pr-1 pl-5 text-[rgb(var(--shaft-cream))] outline-none sm:gap-5 sm:py-4 sm:pl-7"
         style={{ background: ground }}
       >

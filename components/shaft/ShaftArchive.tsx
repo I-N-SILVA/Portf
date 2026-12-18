@@ -143,9 +143,9 @@ function LabCard({ item, index }: { item: LabItem; index: number }) {
   const muted = { color: "rgb(var(--shaft-muted))" };
   const code = `L-${String(index + 1).padStart(2, "0")}`;
 
-  /* Featured: tall card spanning two columns and four rows. Others: on lg, a compact row. */
+  /* Featured: tall card spanning two columns and three rows. Others: on lg, a compact row. */
   const liClass = featured
-    ? "w-[78%] shrink-0 snap-start md:w-auto md:col-span-6 lg:col-span-2 lg:row-span-4"
+    ? "w-[78%] shrink-0 snap-start md:w-auto md:col-span-6 lg:col-span-2 lg:row-span-3"
     : "w-[78%] shrink-0 snap-start md:w-auto md:col-span-2 lg:col-span-1";
   const layout = featured ? "flex-col" : "flex-col lg:flex-row";
   const imageBox = featured

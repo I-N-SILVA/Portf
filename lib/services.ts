@@ -135,7 +135,7 @@ export const SERVICES: Record<"mvp" | "landing", Service> = {
       "Anyone launching a product, event or offer that needs one clear page",
     ],
     proof: [
-      { name: "Heart Priestess", note: "Client landing page: offerings, a card-draw deck, gallery and booking", href: "https://heart-priestess.vercel.app/ritual.html" },
+      { name: "Heart Priestess", note: "Client landing page: offerings, a card-draw deck, gallery and booking", href: "https://florita.me" },
       { name: "NOTCHY", note: "Product site for an open-source macOS app", href: "https://notchylimit.com" },
       { name: "iamnsilva.me", note: "This site: one offer, one booking flow", href: "/" },
     ],
