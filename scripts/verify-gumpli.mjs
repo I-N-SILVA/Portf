@@ -32,9 +32,9 @@ await Promise.all([
   check('Portfolio home', '/', { type: /text\/html/ }),
   check('Gumpli page and navigation', '/gumpli', {
     type: /text\/html/,
-    forbidden: [['hosting markup inserted into React HTML', /<!-- This site is hosted on Netlify/]],
     body: [
       ['Gumpli title', /<title>Gumpli\s*[|·]/],
+      ['before-hydration hosting guard', /netlify-head-normalizer/],
       ['walkthrough section', /id="how-it-sticks"/],
       ['Pack preview', /id="your-gumpli"/],
       ['lifetime section', /id="lifetime"/],

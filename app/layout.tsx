@@ -169,6 +169,11 @@ export default async function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        {/* The hosting layer inserts a comment and whitespace after charset.
+            Normalize only those known injected nodes before React hydrates. */}
+        <Script id="netlify-head-normalizer" strategy="beforeInteractive" nonce={nonce}>
+          {`(function(){Array.from(document.head.childNodes).forEach(function(node){if(node.nodeType===8&&(node.nodeValue||'').trimStart().startsWith('This site is hosted on Netlify.')){var previous=node.previousSibling;node.remove();if(previous&&previous.nodeType===3&&!previous.nodeValue.trim())previous.remove();}});})();`}
+        </Script>
         {/* Anti-FOUC: apply saved shaft theme before first paint */}
         <script
           nonce={nonce}

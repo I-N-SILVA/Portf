@@ -47,25 +47,30 @@ npm run check:gumpli -- https://iamnsilva.me
 
 ## Hosting-specific rendering fix
 
-Netlify's static HTML response inserted a comment and newline in the React head,
-causing a recoverable hydration error. The exact hosted document reproduced the
-error locally; removing that insertion eliminated it. `/gumpli` now uses
-`force-dynamic` so Netlify serves its original server-rendered markup through a
-function. Other routes retain their existing rendering settings. This adds a
-function invocation per page request and may add cold-start latency.
+The hosting response inserts a comment and newline in the React head, causing a
+recoverable hydration error. The exact hosted document reproduced the error
+locally; removing that insertion eliminated it. A dynamic-page experiment showed
+that this host metadata is also inserted into function responses, so changing the
+rendering mode alone was insufficient and has been removed.
 
-[Next.js 15 route configuration](https://nextjs.org/docs/15/app/api-reference/file-conventions/route-segment-config#dynamic)
-and [Netlify snippet processing limitations](https://docs.netlify.com/build/post-processing/snippet-injection/)
-describe this behavior. The smoke check rejects the observed inserted marker so
-that this regression is visible before handoff.
+A small root-layout `beforeInteractive` script removes only that known hosting
+comment and its preceding whitespace-only text node before hydration. It preserves
+React's own comments, other head content, existing nonces and page rendering modes.
+The script was tested against the original production HTML and its real client
+bundles: the original reproduced the error; the guarded document loaded cleanly,
+opened the demo and stayed clean after a cached reload.
+
+[Next.js 15 script loading](https://nextjs.org/docs/15/app/api-reference/components/script#beforeinteractive)
+documents the startup ordering. The HTTP smoke check verifies that the startup
+guard is present; the browser check verifies its actual effect.
 
 ## Verification
 
 - Existing page build, typecheck and focused lint passed; existing 133 tests passed.
 - Read-only deployment checker reviewed independently; 13 checks cover page markup,
   navigation targets, images, video, captions, transcript, fonts and downloads.
-- First hosted deployment passed all 13 delivery checks. The rendering fix also
-  requires clean browser console and interaction verification after deployment.
+- First hosted deployment passed all 13 delivery checks. The rendering fix additionally requires clean browser console and interaction
+  verification after deployment.
 - DNS records answer correctly when queried directly on the prepared nameservers.
 - Custom-domain verification remains pending the registrar change.
 

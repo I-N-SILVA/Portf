@@ -2,11 +2,6 @@ import type { Metadata } from "next";
 import GumpliLanding from "@/components/gumpli/GumpliLanding";
 import { CLIENT_SITE } from "@/lib/client-content";
 
-// Keep this React document out of static HTML post-processing. The host inserts
-// a head comment/whitespace into static responses that breaks React hydration.
-// Netlify function responses retain the exact server-rendered markup.
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: { absolute: "Gumpli | Good stuff sticks." },
   description: "A little staying power for your Mac. Recover what you copied, keep useful things in Packs, and make your clipboard feel like yours. Join the private alpha.",
