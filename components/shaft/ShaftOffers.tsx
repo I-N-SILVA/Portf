@@ -302,6 +302,27 @@ export default function ShaftOffers() {
           </Link>
         </p>
 
+        <motion.blockquote
+          {...reveal(2)}
+          className="mt-10 border-l-2 pl-5 py-1 md:pl-7"
+          style={{ borderColor: "rgb(var(--shaft-crimson))" }}
+        >
+          <p className="font-playfair text-[20px] md:text-[24px] leading-snug" style={{ color: "rgb(var(--shaft-cream))" }}>
+            “I am really happy with the webpage, it exceeded my expectations and was delivered in time. I highly recommend it if you want something that works and it’s efficient. I also appreciate the suggestions to my initial idea, that made the process really enjoyable and enriched.”
+          </p>
+          <footer className="mt-2 font-space-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: "rgb(var(--shaft-muted))" }}>
+            Florentina · Heart Priestess ·{" "}
+            <a
+              href="https://florita.me"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 transition-colors hover:text-[rgb(var(--shaft-cream))]"
+            >
+              florita.me
+            </a>
+          </footer>
+        </motion.blockquote>
+
       </div>
     </section>
   );
