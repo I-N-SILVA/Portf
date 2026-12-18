@@ -16,6 +16,9 @@ async function check(name, path, options = {}) {
     if (options.type && !options.type.test(type)) throw new Error(`Unexpected content type: ${type}`);
     if (options.body) {
       const text = await response.text();
+      for (const [description, pattern] of options.forbidden || []) {
+        if (pattern.test(text)) throw new Error(`Unexpected ${description}`);
+      }
       for (const [description, pattern] of options.body) {
         if (!pattern.test(text)) throw new Error(`Missing ${description}`);
       }
@@ -29,6 +32,7 @@ await Promise.all([
   check('Portfolio home', '/', { type: /text\/html/ }),
   check('Gumpli page and navigation', '/gumpli', {
     type: /text\/html/,
+    forbidden: [['hosting markup inserted into React HTML', /<!-- This site is hosted on Netlify/]],
     body: [
       ['Gumpli title', /<title>Gumpli\s*[|·]/],
       ['walkthrough section', /id="how-it-sticks"/],
