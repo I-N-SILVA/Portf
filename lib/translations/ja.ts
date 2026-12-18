@@ -108,7 +108,7 @@ export const ja: Record<string, string> = {
   "intake.q3.c": "£8k以上",
   "intake.q3.d": "見当がつかない — いくらが妥当か教えてほしい",
   "offers.proof": "実績 —",
-  "offers.1.proof": "StockSnap：現場の棚卸しを数日で公開",
+  "offers.1.proof": "Heart Priestess：florita.me、数日で公開",
   "offers.2.proof": "コピー、構築、計測、そしてその後の数字。",
   "offers.3.proof": "誰も開かなくても回り続けるコンテンツエンジン",
   "intake.cta": "ここから始める →",

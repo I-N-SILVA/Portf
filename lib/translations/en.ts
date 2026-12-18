@@ -119,7 +119,7 @@ export const en: Record<string, string> = {
   "intake.q3.c": "£8k and up",
   "intake.q3.d": "No idea — tell me what it should be",
   "offers.proof": "SHIPPED —",
-  "offers.1.proof": "StockSnap: field stocktaking, live in days",
+  "offers.1.proof": "Heart Priestess: florita.me, live in days",
   "offers.2.proof": "Copy, build, analytics and the numbers after.",
   "offers.3.proof": "A content engine that runs without anyone opening it",
   "intake.cta": "START HERE →",

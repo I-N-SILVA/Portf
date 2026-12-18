@@ -108,7 +108,7 @@ export const zh: Record<string, string> = {
   "intake.q3.c": "£8k 以上",
   "intake.q3.d": "不清楚 —— 告诉我应该是多少",
   "offers.proof": "已交付 —",
-  "offers.1.proof": "StockSnap：现场盘点，数天内上线",
+  "offers.1.proof": "Heart Priestess：florita.me，数天内上线",
   "offers.2.proof": "文案、构建、分析，以及之后的数据。",
   "offers.3.proof": "一个无人打开也照常运转的内容引擎",
   "intake.cta": "从这里开始 →",

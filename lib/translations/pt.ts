@@ -118,7 +118,7 @@ export const pt: Record<string, string> = {
   "intake.q3.c": "£8k ou mais",
   "intake.q3.d": "Sem ideia — me diga quanto deveria ser",
   "offers.proof": "ENTREGUE —",
-  "offers.1.proof": "StockSnap: inventário em campo, no ar em dias",
+  "offers.1.proof": "Heart Priestess: florita.me, no ar em dias",
   "offers.2.proof": "Texto, build, analytics e os números depois.",
   "offers.3.proof": "Um motor de conteúdo que roda sem ninguém abrir",
   "intake.cta": "COMEÇAR AQUI →",
