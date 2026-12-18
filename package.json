@@ -19,7 +19,8 @@
     "bundle:sql": "node scripts/build-migration-bundle.mjs",
     "verify": "npm run typecheck && npm run lint && npm run check:dead && npm run check:types && npm run check:bundle && npm run test && npm run build",
     "check:bundle": "node scripts/build-migration-bundle.mjs --check",
-    "check:ui": "node scripts/silva-check.mjs"
+    "check:ui": "node scripts/silva-check.mjs",
+    "check:gumpli": "node scripts/verify-gumpli.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
