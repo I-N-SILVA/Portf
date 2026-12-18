@@ -143,9 +143,9 @@ function LabCard({ item, index }: { item: LabItem; index: number }) {
   const muted = { color: "rgb(var(--shaft-muted))" };
   const code = `L-${String(index + 1).padStart(2, "0")}`;
 
-  /* Featured: tall card spanning two columns and three rows. Others: on lg, a compact row. */
+  /* Featured: tall card spanning two columns and four rows. Others: on lg, a compact row. */
   const liClass = featured
-    ? "w-[78%] shrink-0 snap-start md:w-auto md:col-span-6 lg:col-span-2 lg:row-span-3"
+    ? "w-[78%] shrink-0 snap-start md:w-auto md:col-span-6 lg:col-span-2 lg:row-span-4"
     : "w-[78%] shrink-0 snap-start md:w-auto md:col-span-2 lg:col-span-1";
   const layout = featured ? "flex-col" : "flex-col lg:flex-row";
   const imageBox = featured
@@ -215,13 +215,15 @@ function LabCard({ item, index }: { item: LabItem; index: number }) {
   const shell = `group relative flex h-full ${layout}`;
   const surface = { backgroundColor: "rgb(var(--shaft-surface))" };
 
+  const external = item.url ? isExternal(item.url) : false;
+
   return (
     <li className={`${liClass} shadow-[0_0_0_1px_rgb(var(--shaft-border))]`}>
       {item.url ? (
         <a
           href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
           {...track("lab-open", { project: item.name })}
           className={`${shell} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--shaft-crimson))]`}
           style={surface}

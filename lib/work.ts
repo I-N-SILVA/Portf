@@ -93,4 +93,13 @@ export const LAB: LabItem[] = [
     stack: ["Rust", "Ratatui", "FFT"],
     status: "oss",
   },
+  {
+    name: "Gumpli",
+    summary: "macOS clipboard manager with searchable history and colour-coded Packs that keep reusable clips from expiring.",
+    url: "/gumpli",
+    image: "/gumpli/search.png",
+    focus: "center",
+    stack: ["Swift", "macOS", "Private Alpha"],
+    status: "live",
+  },
 ];

@@ -6,17 +6,14 @@ export const metadata: Metadata = {
   title: { absolute: "Gumpli | Good stuff sticks." },
   description: "A little staying power for your Mac. Recover what you copied, keep useful things in Packs, and make your clipboard feel like yours. Join the private alpha.",
   alternates: { canonical: "https://iamnsilva.me/gumpli" },
-  // Keep the private-alpha preview out of search until release and domain readiness are verified.
-  robots: { index: false, follow: true },
   openGraph: {
     title: "Gumpli | Good stuff sticks.",
     description: "A friendly clipboard with staying power. Made for Mac, by Ian Silva.",
     url: "https://iamnsilva.me/gumpli",
     siteName: "Gumpli",
-    images: [{ url: "/gumpli/icon.png", width: 1024, height: 1024, alt: "Gumpli’s smiling pink gum mascot" }],
     type: "website",
   },
-  twitter: { card: "summary", title: "Gumpli | Good stuff sticks.", description: "A friendly clipboard with staying power. Private Mac alpha.", images: ["/gumpli/icon.png"] },
+  twitter: { card: "summary_large_image", title: "Gumpli | Good stuff sticks.", description: "A friendly clipboard with staying power. Private Mac alpha." },
   icons: { icon: "/gumpli/icon.png", apple: "/gumpli/icon.png" },
 };
 

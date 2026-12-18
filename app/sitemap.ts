@@ -52,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    {
+      url: siteUrl("/gumpli"),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+    },
     ...caseStudies.map((study) => ({
       url: siteUrl(routes.studio.work(study.slug)),
       lastModified: now,

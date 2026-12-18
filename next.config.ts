@@ -112,6 +112,8 @@ const nextConfig: NextConfig = {
       // On the old clients.* subdomain a pitch room was just /p/<slug>, so the
       // legacy-host redirect lands those on /studio/p/<slug>. Finish the hop.
       { source: '/studio/p/:slug', destination: '/c/:slug', permanent: true },
+      // Common typo for /gumpli.
+      { source: '/glumpi', destination: '/gumpli', permanent: true },
     ];
   },
 };

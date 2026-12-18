@@ -101,7 +101,6 @@ export default function ParallaxStripSlider({ slides, motionPaused = false }: Pa
       </div>
       <div id="gumpli-slide-panel" role="tabpanel" aria-labelledby={`gumpli-step-${current}`} aria-busy={incoming !== null || requested !== null}>
         <div className={styles.appFrame}>
-          <div className={styles.windowBar} aria-hidden="true"><span /><span /><span /><p>Gumpli · A look inside</p></div>
           <div className={styles.screenshotViewport}>
             {/* Native captures are intentionally cropped to the library, below preview chrome. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}

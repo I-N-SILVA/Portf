@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 
 // Runs before paint on the client so the destination never flashes uncovered.
@@ -21,8 +21,13 @@ const CLOSE_MS = 380;
  */
 export function FilmWipeOut() {
   const router = useRouter();
+  const pathname = usePathname();
   const reduceMotion = useReducedMotion();
   const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    setClosing(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -68,6 +73,9 @@ export function FilmWipeIn() {
     try {
       if (sessionStorage.getItem(FLAG) === "1") {
         sessionStorage.removeItem(FLAG);
+        // Snap to top while the shutter is still closed so html.scroll-smooth
+        // doesn't visibly scroll the incoming page as the shutter lifts.
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
         setOpen(true);
       }
     } catch {}
