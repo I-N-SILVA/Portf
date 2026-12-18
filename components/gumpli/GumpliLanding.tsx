@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Check, ChevronDown, FolderHeart, Keyboard, LockKeyhole, Monitor, Pause, Play, Search, X } from "lucide-react";
 import ParallaxStripSlider, { type Slide } from "@/components/ui/parallax-strip-slider";
 import { FilmWipeIn, FilmWipeOut } from "@/components/shaft/FilmWipe";
+import { submitEnquiry } from "@/app/enquiry-actions";
 import { track } from "@/lib/analytics";
 import styles from "./gumpli.module.css";
 
@@ -32,9 +33,36 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
   const [hidden, setHidden] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
   const [theme, setTheme] = useState(0);
+  const [alphaEmail, setAlphaEmail] = useState("");
+  const [alphaMac, setAlphaMac] = useState("");
+  const [alphaStatus, setAlphaStatus] = useState<"idle" | "sending" | "sent" | "invalid" | "throttled" | "unavailable">("idle");
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const emailHref = `mailto:${contactEmail}?subject=Gumpli%20early%20access&body=Hi%20Ian%2C%20I%E2%80%99d%20like%20to%20try%20Gumpli.%0A%0AMy%20Mac%20and%20macOS%20version%3A%20`;
+
+  const submitAlpha = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const email = alphaEmail.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      setAlphaStatus("invalid");
+      return;
+    }
+    setAlphaStatus("sending");
+    const macNote = alphaMac.trim();
+    const result = await submitEnquiry({
+      email,
+      message: macNote ? `Gumpli alpha request (${macNote})` : "Gumpli alpha request",
+      projectType: "Gumpli Early Access",
+      ref: "gumpli",
+    });
+    if (result.ok) {
+      setAlphaStatus("sent");
+      setAlphaEmail("");
+      setAlphaMac("");
+    } else {
+      setAlphaStatus(result.error);
+    }
+  };
   const paused = motionPaused || reducedMotion || hidden;
 
   useEffect(() => {
@@ -104,10 +132,10 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
             <h1 id="gumpli-title">A clipboard<br />worth keeping.</h1>
             <p className={styles.heroDescription}>Find text, links and images you copied earlier. Save favourites in Packs so they stay beyond your history.</p>
             <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href={emailHref} {...track("gumpli-alpha-click", { location: "hero" })}>Ask for early access</a>
+              <a className={styles.primaryButton} href="#early-access" {...track("gumpli-alpha-click", { location: "hero" })}>Ask for early access</a>
               <button type="button" className={styles.secondaryButton} onClick={() => setDemoOpen(true)} {...track("gumpli-demo-open")}><Play size={15} fill="currentColor" />Watch the demo <span>25 sec</span></button>
             </div>
-            <p className={styles.heroFootnote}>Private alpha for Apple Silicon. macOS 14 or later.</p>
+            <p className={styles.heroFootnote}>Private alpha for Apple Silicon · macOS 14+ · Signed builds rolling out.</p>
           </div>
           <figure className={styles.heroProduct}>
             <div className={styles.heroCapture}>
@@ -160,7 +188,49 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
         <section id="early-access" className={styles.earlyAccess} aria-labelledby="access-title">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/gumpli/icon.png" alt="Gumpli’s smiling pink mascot" width={110} height={110} loading="lazy" />
-          <h2 id="access-title">Try it with your everyday copies.</h2><p>Email Ian with your Mac model and macOS version.<br />He’ll help you get started with the private alpha.</p><a className={styles.primaryButton} href={emailHref} {...track("gumpli-alpha-click", { location: "footer-cta" })}>Email Ian for early access</a><span className={styles.accessNote}>Opens your email app. No payment required.</span>
+          <h2 id="access-title">Try it with your everyday copies.</h2>
+          <p>Drop your email and Mac model below, and Ian will send you the next signed alpha build.</p>
+          {alphaStatus === "sent" ? (
+            <p className={styles.alphaFeedback} role="status">
+              <Check size={16} /> You’re on the list — Ian will reply with your alpha invite soon.
+            </p>
+          ) : (
+            <form className={styles.alphaForm} onSubmit={submitAlpha} noValidate>
+              <label className={styles.srOnly} htmlFor="gumpli-alpha-email">Email address</label>
+              <input
+                id="gumpli-alpha-email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="you@domain.com"
+                value={alphaEmail}
+                onChange={(e) => { setAlphaEmail(e.target.value); if (alphaStatus !== "idle") setAlphaStatus("idle"); }}
+                disabled={alphaStatus === "sending"}
+              />
+              <label className={styles.srOnly} htmlFor="gumpli-alpha-mac">Mac model and macOS version (optional)</label>
+              <input
+                id="gumpli-alpha-mac"
+                type="text"
+                placeholder="Mac & macOS (optional, e.g. M2 Air, 15.2)"
+                value={alphaMac}
+                onChange={(e) => setAlphaMac(e.target.value)}
+                disabled={alphaStatus === "sending"}
+              />
+              <button type="submit" className={styles.primaryButton} disabled={alphaStatus === "sending"} {...track("gumpli-alpha-click", { location: "inline-form" })}>
+                {alphaStatus === "sending" ? "Sending…" : "Request alpha"}
+              </button>
+            </form>
+          )}
+          {alphaStatus === "invalid" && <p className={styles.alphaError} role="alert">Please enter a valid email address.</p>}
+          {alphaStatus === "throttled" && <p className={styles.alphaError} role="alert">Already received a request from that email recently.</p>}
+          {alphaStatus === "unavailable" && (
+            <p className={styles.alphaError} role="alert">
+              Inline signup is temporarily unavailable — <a href={emailHref} className={styles.textLink}>email Ian directly</a> instead.
+            </p>
+          )}
+          <span className={styles.accessNote}>
+            No payment required · Or <a href={emailHref} {...track("gumpli-alpha-click", { location: "footer-mailto" })}>open in your email app</a>.
+          </span>
         </section>
       </main>
       <footer className={styles.footer}><Link href="/" className={styles.textLink}><ArrowLeft size={14} /> Back to Ian Silva</Link><span>Gumpli · Good stuff sticks.</span><a href="#questions">Privacy & questions</a></footer>

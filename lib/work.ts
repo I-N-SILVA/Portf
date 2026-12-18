@@ -10,8 +10,8 @@ import type { Project } from "@/components/ui/scroll-stacking-cards";
 export const PRODUCTS: Project[] = [
   {
     name: "SNAQR",
-    role: "Co-founder",
-    summary: "QR menus for restaurants. Build the menu, print the code, change prices and photos live, no designer needed.",
+    role: "Co-founder · SaaS",
+    summary: "QR menus for restaurants. Build the menu, print the code, and update prices or photos live—no designer or reprint needed.",
     url: "https://snaqr.tech",
     display: "snaqr.tech",
     image: "/projects/snaqr.webp",
@@ -19,8 +19,8 @@ export const PRODUCTS: Project[] = [
   },
   {
     name: "Heart Priestess",
-    role: "Client landing page",
-    summary: "Landing page for Florentina, a tarot and yoga practitioner in London: offerings, a card-draw deck, a gallery and booking.",
+    role: "Client build · Live",
+    summary: "Custom landing page for Florentina, a London tarot & yoga practitioner—interactive card-draw deck, offerings, gallery and booking.",
     url: "https://florita.me",
     display: "florita.me",
     image: "/projects/florita.webp",
@@ -28,8 +28,8 @@ export const PRODUCTS: Project[] = [
   },
   {
     name: "Gumpli",
-    role: "Creator · macOS app",
-    summary: "Clipboard manager for Mac with searchable history and colour-coded Packs that keep reusable clips from expiring.",
+    role: "Creator · macOS alpha",
+    summary: "Native Mac clipboard manager with searchable history, colour-coded Packs, and a Quick Shelf that keeps reusable clips from expiring.",
     url: "/gumpli",
     display: "iamnsilva.me/gumpli",
     image: "/gumpli/search.png",
@@ -37,8 +37,8 @@ export const PRODUCTS: Project[] = [
   },
   {
     name: "NOTCHY",
-    role: "Creator · open source",
-    summary: "Native macOS app that shows your Claude, Codex and Gemini limits in the MacBook notch. Local-first, MIT.",
+    role: "Creator · Open source",
+    summary: "Native macOS app tracking Claude, Codex and Gemini usage limits right in the MacBook notch. Local-first, MIT-licensed.",
     url: "https://notchylimit.com",
     display: "notchylimit.com",
     image: "/projects/notchy-site.webp",

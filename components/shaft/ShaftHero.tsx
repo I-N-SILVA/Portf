@@ -50,7 +50,7 @@ function BlurWords({ text, delay = 0 }: { text: string; delay?: number }) {
  */
 const SHARDS = [
   { img: "/projects/notchy-site.webp", top: "12%", left: "6%", size: 132, rot: 12 },
-  { img: "/projects/stocksnap.webp", top: "66%", left: "3%", size: 168, rot: -9 },
+  { img: "/gumpli/search.png", top: "66%", left: "3%", size: 168, rot: -9 },
   { img: "/projects/florita.webp", top: "8%", left: "52%", size: 112, rot: 6 },
   { img: "/projects/snaqr.webp", top: "78%", left: "46%", size: 124, rot: -16 },
   { img: "/projects/terminal-dj-spectrum.webp", top: "40%", left: "90%", size: 104, rot: 18 },

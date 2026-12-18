@@ -10,9 +10,9 @@ export default function Image() {
   return new ImageResponse(
     (
       <OgCard
-        eyebrow="Portfolio"
-        title="AI Automation Engineer & Full-Stack Developer"
-        subtitle="AI agents, automation workflows, Web3, and the products around them."
+        eyebrow="UK · Fixed-Price Delivery"
+        title="Fixed-Price MVPs & Landing Pages"
+        subtitle="Working products with login from £2,000, payments from £4,000, or landing pages from £350."
       />
     ),
     size,

@@ -112,7 +112,17 @@
 .earlyAccess h2{font-size:clamp(38px,4.4vw,58px);margin:17px auto 20px;max-width:780px}
 .earlyAccess>p:not(.eyebrow){color:var(--muted);font-size:16px;line-height:1.7}
 .earlyAccess>.primaryButton{margin-top:27px}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.alphaForm{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:680px;margin:28px auto 0}
+.alphaForm input{flex:1 1 210px;min-height:48px;padding:12px 15px;border-radius:10px;border:1px solid var(--line);background:var(--control);color:var(--ink);font:inherit;font-size:14px}
+.alphaForm input::placeholder{color:var(--muted)}
+.alphaForm input:focus-visible{outline:2px solid #893b69;outline-offset:2px}
+.alphaForm button{flex-shrink:0}
+.alphaForm button:disabled{opacity:.65;cursor:wait}
+.alphaFeedback{display:inline-flex;align-items:center;gap:8px;margin-top:26px!important;padding:13px 20px;border-radius:12px;background:#eaf3eb;color:#1f4d28!important;border:1px solid #bfd8c3;font-size:14px!important}
+.alphaError{margin-top:12px!important;color:#9e2a4b!important;font-size:13px!important}
 .accessNote{display:block;font-size:10px;color:var(--muted);letter-spacing:.02em;margin-top:16px}
+.accessNote a{text-decoration:underline}
 .footer{max-width:1250px;margin:auto;padding:22px 0 34px;display:flex;align-items:center;justify-content:space-between;gap:25px;color:var(--muted);font-size:11px}
 .footer>.textLink{font-size:11px;border:0;padding:0}
 .footer>a:last-child{display:flex;gap:8px;align-items:center}
