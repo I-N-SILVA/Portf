@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Check, ChevronDown, FolderHeart, Keyboard, LockKeyhole, Monitor, Pause, Play, Search, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, Check, ChevronDown, FolderHeart, Keyboard, LockKeyhole, Monitor, Pause, Play, Search, X } from "lucide-react";
+import OrbitHero from "@/components/ui/orbit-cards-hero";
 import ParallaxStripSlider, { type Slide } from "@/components/ui/parallax-strip-slider";
 import { FilmWipeIn, FilmWipeOut } from "@/components/shaft/FilmWipe";
 import { submitEnquiry } from "@/app/enquiry-actions";
@@ -126,25 +127,8 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
         </div>
       </header>
       <main id="main">
-        <section className={styles.hero} aria-labelledby="gumpli-title">
-          <div className={styles.heroCopy}>
-            <p className={styles.heroLabel}>Clipboard manager for Mac</p>
-            <h1 id="gumpli-title">A clipboard<br />worth keeping.</h1>
-            <p className={styles.heroDescription}>Find text, links and images you copied earlier. Save favourites in Packs so they stay beyond your history.</p>
-            <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href="#early-access" {...track("gumpli-alpha-click", { location: "hero" })}>Ask for early access</a>
-              <button type="button" className={styles.secondaryButton} onClick={() => setDemoOpen(true)} {...track("gumpli-demo-open")}><Play size={15} fill="currentColor" />Watch the demo <span>25 sec</span></button>
-            </div>
-            <p className={styles.heroFootnote}>Private alpha for Apple Silicon · macOS 14+ · Signed builds rolling out.</p>
-          </div>
-          <figure className={styles.heroProduct}>
-            <div className={styles.heroCapture}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/gumpli/search.png" alt="The Gumpli Mac app, with searchable clipboard History and an Everyday Pack in the sidebar." width={2300} height={1480} fetchPriority="high" />
-            </div>
-            <figcaption>Gumpli on Mac. Actual alpha capture with sample content.</figcaption>
-          </figure>
-        </section>
+        <OrbitHero paused={paused || demoOpen} onWatchDemo={() => setDemoOpen(true)} primaryHref="#early-access" />
+        <div className={styles.introRule}><span>Less “where was it?”</span><ArrowDown size={16} /><span>More “there it is.”</span></div>
 
         <section id="how-it-sticks" className={styles.walkthroughSection} aria-labelledby="walkthrough-title">
           <div className={styles.sectionHeading}>
