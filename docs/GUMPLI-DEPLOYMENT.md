@@ -1,6 +1,6 @@
 # Gumpli deployment and remaining launch steps
 
-Updated 18 December 2026.
+Updated 19 December 2026.
 
 ## Hosting setup completed
 
@@ -15,33 +15,21 @@ Updated 18 December 2026.
 - Existing HTTPS certificate covers apex and `www`, expires 12 February 2027.
 - No native application source, licence or repository visibility was changed.
 
-## Remaining domain step: Namecheap sign-in and nameservers
+## Domain connection verified, 18 December 2026
 
-The public delegation still points to parking nameservers. The Namecheap browser
-session is not signed in. A recent renewal-related order email exists, but the
-account's current renewal/expiration status must be confirmed in the dashboard.
+Namecheap confirms the domain is active through 9 December 2027. The four Netlify
+nameservers were saved under Custom DNS. The authoritative `.me` delegation now
+returns `dns1.p01.nsone.net` through `dns4.p01.nsone.net`.
 
-In Namecheap: Domain List → `iamnsilva.me` → Manage → Nameservers → Custom DNS.
-Use the four nameservers assigned to the prepared Netlify zone:
+`https://iamnsilva.me/gumpli` responds with HTTP 200 over HTTPS. All 13 delivery
+checks pass against the custom domain. Some recursive DNS caches may retain the
+previous delegation until their TTL expires. No additional hosting or SSL purchase
+was needed. Domain/privacy renewal preferences and contact details were unchanged.
 
-```text
-dns1.p01.nsone.net
-dns2.p01.nsone.net
-dns3.p01.nsone.net
-dns4.p01.nsone.net
-```
-
-Do not purchase another hosting package or SSL certificate for this setup.
-Confirm existing DNS/email requirements before saving; no new mail service was
-provisioned. The current early-access CTA uses the portfolio's existing Proton
-contact address and opens the visitor's mail app.
-
-After saving, verify public nameserver propagation, the apex and `www` HTTPS
-responses, the canonical URL, and every asset. Netlify notes that DNS changes can
-take up to 48 hours: [domain configuration](https://docs.netlify.com/manage/domains/configure-domains/bring-a-domain-to-netlify/).
+The current early-access action opens the portfolio's existing public email address;
+no new email service or checkout has been provisioned.
 
 ```sh
-dig +noall +answer iamnsilva.me NS
 npm run check:gumpli -- https://iamnsilva.me
 ```
 
@@ -72,16 +60,23 @@ guard is present; the browser check verifies its actual effect.
 - First hosted deployment passed all 13 delivery checks. The rendering fix additionally requires clean browser console and interaction
   verification after deployment.
 - DNS records answer correctly when queried directly on the prepared nameservers.
-- Custom-domain verification remains pending the registrar change.
+- Custom-domain HTTPS and all 13 delivery checks passed after the registrar change.
 
 ## What remains before paid launch
 
-1. **Trusted installer:** Developer ID signing, notarization and a public release
-   download. The current 0.1.5 alpha is ad hoc signed and Apple Silicon only; no
-   valid code-signing identity is installed on this Mac.
-2. **Real one-time purchase flow:** choose the seller/payment provider, complete
-   account verification, connect checkout and test purchase/refund receipts. The
-   $39/$59 offer is still marked as planned; no checkout is simulated.
+1. **Trusted installer (build & notarization complete; public hosting pending):**
+   Universal `Gumpli-0.1.7.dmg` is signed with Developer ID, notarized by Apple
+   (submission `160b1f07-3862-4538-a82b-da84565cabb8`), stapled, Gatekeeper-accepted
+   (`Notarized Developer ID`), and passes all 62 packaged Mac checks
+   (SHA-256 `a644624e42c685d88923772855729c0779e4b0bd60b112adeca3d019087f5c4d`).
+   The iPhone/iPad build also passed. Remaining: host the DMG for public/paid
+   download.
+2. **Real one-time purchase flow (code wired; live keys & DMG URL pending):**
+   `/api/gumpli/checkout` creates a £8.88 GBP one-time Stripe Checkout session
+   (later regular price £29 GBP). `/gumpli/success` verifies payment and mints
+   a 24-hour HMAC-signed token for `/api/gumpli/download`. Remaining: set
+   `GUMPLI_DMG_URL` (and live `STRIPE_SECRET_KEY`) in Netlify, upload
+   `Gumpli-0.1.7.dmg`, and test a live purchase/refund receipt.
 3. **Perpetual entitlement:** activation, restore/reinstall and offline behavior,
    plus agreed device limits. Keep access to existing libraries predictable.
 4. **Customer information:** publish final licence, refund, privacy and support

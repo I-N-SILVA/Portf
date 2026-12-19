@@ -6,7 +6,6 @@ import { ArrowDown, ArrowLeft, Check, ChevronDown, FolderHeart, Keyboard, LockKe
 import OrbitHero from "@/components/ui/orbit-cards-hero";
 import ParallaxStripSlider, { type Slide } from "@/components/ui/parallax-strip-slider";
 import { FilmWipeIn, FilmWipeOut } from "@/components/shaft/FilmWipe";
-import { submitEnquiry } from "@/app/enquiry-actions";
 import { track } from "@/lib/analytics";
 import styles from "./gumpli.module.css";
 
@@ -21,10 +20,10 @@ const themes = [
   { name: "For later", emoji: "♡", color: "#ffdae7", text: "Keep it for your future self." },
 ];
 const faqs = [
-  { question: "Can I try Gumpli now?", answer: "Gumpli is in private Mac alpha. Ask for early access below and tell Ian which Mac you use. The current test build requires Apple Silicon and macOS 14 or later. A public, signed installer and checkout are still being prepared." },
+  { question: "Can I get Gumpli now?", answer: "Yes. Gumpli 0.1.7 is a universal Mac build (Apple Silicon and Intel, macOS 14 or later), signed with Developer ID and notarized by Apple. Complete the £8.88 launch checkout above to get your personal licence reference and instant DMG download." },
   { question: "What happens when history expires?", answer: "Clips saved in a Pack are protected from ordinary history expiration. Removing a clip from one Pack removes that membership. Deleting a clip everywhere removes it from all Packs." },
-  { question: "What does lifetime mean?", answer: "The planned offer is a one-time personal licence, with no subscription or expiry. It includes future personal app updates. Final licence terms, device limits and refund details will be published before sales open. No payment is collected on this page." },
-  { question: "Does it work on iPhone and iPad?", answer: "The current alpha focuses on Mac. iPhone, iPad and personal sync are in development and are not being offered as finished features. On mobile, importing a clipboard and saving through the share sheet are deliberate actions, rather than continuous background capture." },
+  { question: "What does lifetime mean?", answer: "A single £8.88 launch payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates (regular price will be £29 later)." },
+  { question: "Does it work on iPhone and iPad?", answer: "The current release focuses on Mac. iPhone, iPad and personal sync are in development and are not yet included in the Mac download. On mobile, importing a clipboard and saving through the share sheet are deliberate actions, rather than continuous background capture." },
   { question: "What about privacy?", answer: "Local use is the starting point. Capture controls, app exclusions and retention settings help you decide what to keep. Review the settings before capturing sensitive information. The demo uses sample content, and this website never reads your clipboard." },
 ];
 
@@ -34,37 +33,35 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
   const [hidden, setHidden] = useState(false);
   const [demoOpen, setDemoOpen] = useState(false);
   const [theme, setTheme] = useState(0);
-  const [alphaEmail, setAlphaEmail] = useState("");
-  const [alphaMac, setAlphaMac] = useState("");
-  const [alphaStatus, setAlphaStatus] = useState<"idle" | "sending" | "sent" | "invalid" | "throttled" | "unavailable">("idle");
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const emailHref = `mailto:${contactEmail}?subject=Gumpli%20early%20access&body=Hi%20Ian%2C%20I%E2%80%99d%20like%20to%20try%20Gumpli.%0A%0AMy%20Mac%20and%20macOS%20version%3A%20`;
+  const emailHref = `mailto:${contactEmail}?subject=Gumpli%20Mac%20support&body=Hi%20Ian%2C%20I%E2%80%99m%20getting%20in%20touch%20about%20Gumpli.%0A%0AMy%20Mac%20and%20macOS%20version%3A%20`;
+  const paused = motionPaused || reducedMotion || hidden;
 
-  const submitAlpha = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const email = alphaEmail.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      setAlphaStatus("invalid");
+  const startCheckout = async () => {
+    const directUrl = process.env.NEXT_PUBLIC_GUMPLI_CHECKOUT_URL;
+    if (directUrl) {
+      window.location.assign(directUrl);
       return;
     }
-    setAlphaStatus("sending");
-    const macNote = alphaMac.trim();
-    const result = await submitEnquiry({
-      email,
-      message: macNote ? `Gumpli alpha request (${macNote})` : "Gumpli alpha request",
-      projectType: "Gumpli Early Access",
-      ref: "gumpli",
-    });
-    if (result.ok) {
-      setAlphaStatus("sent");
-      setAlphaEmail("");
-      setAlphaMac("");
-    } else {
-      setAlphaStatus(result.error);
+    setCheckoutLoading(true);
+    setCheckoutError(null);
+    try {
+      const response = await fetch("/api/gumpli/checkout", { method: "POST" });
+      const data = (await response.json()) as { url?: string; error?: string };
+      if (!response.ok || !data.url) {
+        setCheckoutError(data.error || "Unable to open checkout right now.");
+        setCheckoutLoading(false);
+        return;
+      }
+      window.location.assign(data.url);
+    } catch {
+      setCheckoutError("Network error starting checkout. Please try again.");
+      setCheckoutLoading(false);
     }
   };
-  const paused = motionPaused || reducedMotion || hidden;
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -123,11 +120,11 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
         <nav aria-label="Gumpli navigation" className={styles.nav}><a href="#how-it-sticks">The app</a><a href="#your-gumpli">Make it yours</a><a href="#lifetime">Lifetime</a></nav>
         <div className={styles.headerActions}>
           <button type="button" className={styles.motionToggle} onClick={toggleMotion} aria-pressed={motionPaused} aria-label={reducedMotion ? "Reduced motion enabled by your device" : motionPaused ? "Resume page motion" : "Pause page motion"} disabled={reducedMotion} title={reducedMotion ? "Following your device’s Reduce Motion setting" : motionPaused ? "Resume motion" : "Pause motion"}>{paused ? <Play size={14} /> : <Pause size={14} />}<span>{reducedMotion ? "Reduced motion" : motionPaused ? "Motion paused" : "Motion on"}</span></button>
-          <a className={styles.navCta} href="#early-access">Try the alpha</a>
+          <a className={styles.navCta} href="#lifetime">Get Gumpli — £8.88</a>
         </div>
       </header>
       <main id="main">
-        <OrbitHero paused={paused || demoOpen} onWatchDemo={() => setDemoOpen(true)} primaryHref="#early-access" />
+        <OrbitHero paused={paused || demoOpen} onWatchDemo={() => setDemoOpen(true)} primaryHref="#lifetime" />
         <div className={styles.introRule}><span>Less “where was it?”</span><ArrowDown size={16} /><span>More “there it is.”</span></div>
 
         <section id="how-it-sticks" className={styles.walkthroughSection} aria-labelledby="walkthrough-title">
@@ -163,8 +160,8 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
         </section>
 
         <section id="lifetime" className={styles.lifetimeSection} aria-labelledby="lifetime-title">
-          <div className={styles.lifetimeCopy}><h2 id="lifetime-title">One payment.<br />Keep using Gumpli.</h2><p>We’re preparing a lifetime personal licence. The alpha is available to test before sales open.</p><a href="#questions" className={styles.textLink}>Read the lifetime details</a></div>
-          <div className={styles.priceCard}><span className={styles.priceLabel}>Planned launch offer</span><p className={styles.price}>$39<span>one time</span></p><p className={styles.regularPrice}>Expected regular price: $59 USD</p><ul><li><Check size={15} /> Your personal clipboard library</li><li><Check size={15} /> Packs and personalisation</li><li><Check size={15} /> Future personal app updates</li><li><Check size={15} /> No subscription or licence expiry</li></ul><a href="#early-access" className={styles.primaryButton}>Ask about the alpha</a><p className={styles.priceNote}>Sales aren’t open yet. Final terms before checkout.</p></div>
+          <div className={styles.lifetimeCopy}><h2 id="lifetime-title">One payment.<br />Keep using Gumpli.</h2><p>Launch lifetime personal licence — pay once and get all new updates as Gumpli grows.</p><a href="#questions" className={styles.textLink}>Read the lifetime details</a></div>
+          <div className={styles.priceCard}><span className={styles.priceLabel}>Launch lifetime offer</span><p className={styles.price}>£8.88<span>one time</span></p><p className={styles.regularPrice}>Later price: £29 GBP</p><ul><li><Check size={15} /> Your personal clipboard library</li><li><Check size={15} /> Packs and personalisation</li><li><Check size={15} /> All future personal updates</li><li><Check size={15} /> No subscription or licence expiry</li></ul><button type="button" onClick={startCheckout} disabled={checkoutLoading} className={styles.primaryButton} {...track("gumpli-checkout-click", { location: "price-card" })}>{checkoutLoading ? "Opening checkout…" : "Buy lifetime — £8.88"}</button>{checkoutError && <p className={styles.priceNote} role="alert" style={{ color: "#9c3d70" }}>{checkoutError}</p>}<p className={styles.priceNote}>Instant notarized Mac DMG download after checkout.</p></div>
         </section>
 
         <section id="questions" className={styles.faqSection} aria-labelledby="faq-title"><div><h2 id="faq-title">Before you try it.</h2></div><div className={styles.faqList}>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<ChevronDown size={18} /></summary><p>{faq.answer}</p></details>)}</div></section>
@@ -172,49 +169,7 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
         <section id="early-access" className={styles.earlyAccess} aria-labelledby="access-title">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/gumpli/icon.png" alt="Gumpli’s smiling pink mascot" width={110} height={110} loading="lazy" />
-          <h2 id="access-title">Try it with your everyday copies.</h2>
-          <p>Drop your email and Mac model below, and Ian will send you the next signed alpha build.</p>
-          {alphaStatus === "sent" ? (
-            <p className={styles.alphaFeedback} role="status">
-              <Check size={16} /> You’re on the list — Ian will reply with your alpha invite soon.
-            </p>
-          ) : (
-            <form className={styles.alphaForm} onSubmit={submitAlpha} noValidate>
-              <label className={styles.srOnly} htmlFor="gumpli-alpha-email">Email address</label>
-              <input
-                id="gumpli-alpha-email"
-                type="email"
-                required
-                autoComplete="email"
-                placeholder="you@domain.com"
-                value={alphaEmail}
-                onChange={(e) => { setAlphaEmail(e.target.value); if (alphaStatus !== "idle") setAlphaStatus("idle"); }}
-                disabled={alphaStatus === "sending"}
-              />
-              <label className={styles.srOnly} htmlFor="gumpli-alpha-mac">Mac model and macOS version (optional)</label>
-              <input
-                id="gumpli-alpha-mac"
-                type="text"
-                placeholder="Mac & macOS (optional, e.g. M2 Air, 15.2)"
-                value={alphaMac}
-                onChange={(e) => setAlphaMac(e.target.value)}
-                disabled={alphaStatus === "sending"}
-              />
-              <button type="submit" className={styles.primaryButton} disabled={alphaStatus === "sending"} {...track("gumpli-alpha-click", { location: "inline-form" })}>
-                {alphaStatus === "sending" ? "Sending…" : "Request alpha"}
-              </button>
-            </form>
-          )}
-          {alphaStatus === "invalid" && <p className={styles.alphaError} role="alert">Please enter a valid email address.</p>}
-          {alphaStatus === "throttled" && <p className={styles.alphaError} role="alert">Already received a request from that email recently.</p>}
-          {alphaStatus === "unavailable" && (
-            <p className={styles.alphaError} role="alert">
-              Inline signup is temporarily unavailable — <a href={emailHref} className={styles.textLink}>email Ian directly</a> instead.
-            </p>
-          )}
-          <span className={styles.accessNote}>
-            No payment required · Or <a href={emailHref} {...track("gumpli-alpha-click", { location: "footer-mailto" })}>open in your email app</a>.
-          </span>
+          <h2 id="access-title">Need help or have a question?</h2><p>Email Ian with your Mac model and macOS version.<br />He’ll help you get sorted.</p><a className={styles.primaryButton} href={emailHref} {...track("gumpli-alpha-click", { location: "footer-cta" })}>Email Ian for support</a><span className={styles.accessNote}>Opens your email app.</span>
         </section>
       </main>
       <footer className={styles.footer}><Link href="/" className={styles.textLink}><ArrowLeft size={14} /> Back to Ian Silva</Link><span>Gumpli · Good stuff sticks.</span><a href="#questions">Privacy & questions</a></footer>

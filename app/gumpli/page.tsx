@@ -4,7 +4,7 @@ import { CLIENT_SITE } from "@/lib/client-content";
 
 export const metadata: Metadata = {
   title: { absolute: "Gumpli | Good stuff sticks." },
-  description: "A little staying power for your Mac. Recover what you copied, keep useful things in Packs, and make your clipboard feel like yours. Join the private alpha.",
+  description: "A little staying power for your Mac. Recover what you copied, keep useful things in Packs, and make your clipboard feel like yours. Launch lifetime offer £8.88.",
   alternates: { canonical: "https://iamnsilva.me/gumpli" },
   openGraph: {
     title: "Gumpli | Good stuff sticks.",
