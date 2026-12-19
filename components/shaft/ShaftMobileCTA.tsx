@@ -31,7 +31,7 @@ export default function ShaftMobileCTA() {
         className="flex min-h-12 flex-1 items-center justify-center gap-2 text-[15px] font-semibold"
         style={{ backgroundColor: "rgb(var(--shaft-crimson))", color: "#fff" }}
       >
-        {t("hero.cta")} <span aria-hidden="true">→</span>
+        {t("hero.cta")}
       </a>
     </div>
   );

@@ -57,9 +57,9 @@ function IntroSkip({ onSkip }: { onSkip: () => void }) {
         is audited in both directions; the hover inverts them rather than
         reaching for absolute colours.
       */
-      className="fixed bottom-6 right-6 z-[260] min-h-11 border border-[rgb(var(--shaft-border))] bg-[rgb(var(--shaft-bg)/0.85)] px-4 py-2 font-space-mono text-[10px] uppercase tracking-[0.2em] text-[rgb(var(--shaft-cream))] backdrop-blur-sm transition-colors hover:border-[rgb(var(--shaft-cream))] hover:bg-[rgb(var(--shaft-cream))] hover:text-[rgb(var(--shaft-bg))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--shaft-crimson-text))]"
+      className="fixed bottom-6 right-6 z-[260] min-h-11 border border-[rgb(var(--shaft-border))] bg-[rgb(var(--shaft-bg)/0.85)] px-4 py-2 text-[13px] text-[rgb(var(--shaft-cream))] backdrop-blur-sm transition-colors hover:border-[rgb(var(--shaft-cream))] hover:bg-[rgb(var(--shaft-cream))] hover:text-[rgb(var(--shaft-bg))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--shaft-crimson-text))]"
     >
-      {t("intro.skip")} →
+      {t("intro.skip")}
     </button>
   );
 }

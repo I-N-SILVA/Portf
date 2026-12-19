@@ -21,10 +21,16 @@ const SOCIAL_LABELS: Record<string, string> = {
 
 const FAQ = [1, 2, 3, 4, 5] as const;
 const STEPS = [1, 2, 3] as const;
+const CORNERS = [
+  "left-3 top-3 border-l-2 border-t-2",
+  "right-3 top-3 border-r-2 border-t-2",
+  "left-3 bottom-3 border-l-2 border-b-2",
+  "right-3 bottom-3 border-r-2 border-b-2",
+] as const;
 
 function Mono({ children, color = "--shaft-muted" }: { children: React.ReactNode; color?: string }) {
   return (
-    <span className="font-space-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: `rgb(var(${color}))` }}>
+    <span className="text-[13px]" style={{ color: `rgb(var(${color}))` }}>
       {children}
     </span>
   );
@@ -70,11 +76,12 @@ export default function ShaftCall() {
 
             <motion.div className="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
               <Mono>{t("call.steps.title")}</Mono>
-              <ol className="mt-6 grid gap-8 border-t pt-6 sm:grid-cols-3" style={{ borderColor: "rgb(var(--shaft-border))" }}>
+              <ol className="mt-6 grid gap-px sm:grid-cols-3">
                 {STEPS.map((n) => (
                   <li
                     key={n}
-                    className="flex gap-4 sm:block"
+                    className="flex gap-4 p-5 shadow-[0_0_0_1px_rgb(var(--shaft-border))] sm:block sm:p-6"
+                    style={{ backgroundColor: "rgb(var(--shaft-surface))" }}
                   >
                     <span className="font-playfair text-[28px] leading-none sm:text-[44px]" style={{ color: "rgb(var(--shaft-muted))" }}>
                       {n}.
@@ -94,17 +101,19 @@ export default function ShaftCall() {
 
           {/* Booking card */}
           <motion.aside
-            className="relative border-t pt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0 lg:sticky lg:top-28"
-            style={{ borderColor: "rgb(var(--shaft-border))" }}
+            className="relative border p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-10 lg:sticky lg:top-28"
+            style={{ borderColor: "rgb(var(--shaft-border))", backgroundColor: "rgb(var(--shaft-surface))" }}
           >
-            <Mono>{t("call.card.label")}</Mono>
-            <p className="mt-4 font-playfair text-[40px] font-black leading-[1]" style={{ color: "rgb(var(--shaft-cream))" }}>
+            {CORNERS.map((c) => (
+              <span key={c} aria-hidden="true" className={`absolute h-4 w-4 ${c}`} style={{ borderColor: "rgb(var(--shaft-crimson))" }} />
+            ))}
+            <p className="font-playfair text-[40px] font-black leading-[1]" style={{ color: "rgb(var(--shaft-cream))" }}>
               {t("call.card.title")}
             </p>
             <p className="mt-4 text-[16px] leading-relaxed" style={{ color: "rgb(var(--shaft-cream-dim))" }}>
               {t("call.body")}
             </p>
-            <p className="mt-5 text-[14px]" style={{ color: "rgb(var(--shaft-muted))" }}>
+            <p className="mt-4 text-[14px]" style={{ color: "rgb(var(--shaft-muted))" }}>
               {[1, 2, 3].map((n) => t(`call.card.meta.${n}`)).join(". ")}.
             </p>
             <a
@@ -117,7 +126,6 @@ export default function ShaftCall() {
               style={{ backgroundColor: "rgb(var(--shaft-crimson))", color: "#fff" }}
             >
               {t("call.cta.open")}
-              <span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-1">→</span>
             </a>
             <p className="mt-5 text-[14px] leading-relaxed" style={{ color: "rgb(var(--shaft-muted))" }}>
               {t("call.email.prefix")}{" "}
@@ -262,7 +270,7 @@ export default function ShaftCall() {
                   className="transition-colors hover:text-[rgb(var(--shaft-cream))]"
                   style={{ color: "rgb(var(--shaft-cream-dim))" }}
                 >
-                  {t("footer.book")} →
+                  {t("footer.book")}
                 </a>
               </li>
             </ul>
@@ -280,7 +288,7 @@ export default function ShaftCall() {
                     className="transition-colors hover:text-[rgb(var(--shaft-cream))]"
                     style={{ color: "rgb(var(--shaft-cream-dim))" }}
                   >
-                    {SOCIAL_LABELS[link.icon] || link.name} ↗
+                    {SOCIAL_LABELS[link.icon] || link.name}
                   </a>
                 </li>
               ))}
@@ -293,16 +301,16 @@ export default function ShaftCall() {
           className="flex flex-col gap-4 border-t px-6 py-6 md:flex-row md:items-center md:justify-between md:px-16 lg:px-24"
           style={{ borderColor: "rgb(var(--shaft-border))" }}
         >
-          <span className="font-space-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: "rgb(var(--shaft-muted))" }}>
+          <span className="text-[13px]" style={{ color: "rgb(var(--shaft-muted))" }}>
             © {new Date().getFullYear()} Ian N. Silva. {t("footer.rights")}
           </span>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-space-mono text-[11px] uppercase tracking-[0.14em]">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px]">
             <button
               type="button"
               onClick={() => setSoundOn(!soundOn)}
               aria-pressed={soundOn}
               aria-label={soundOn ? "Mute interface sound" : "Unmute interface sound"}
-              className="uppercase transition-opacity hover:opacity-70"
+              className="transition-opacity hover:opacity-70"
               style={{ color: "rgb(var(--shaft-muted))" }}
             >
               {soundOn ? t("footer.sound.on") : t("footer.sound.off")}

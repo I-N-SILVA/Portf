@@ -3,10 +3,9 @@
 # This site deploys to Netlify only. The official Next.js runtime plugin
 # handles SSR, middleware, image optimization and the publish directory.
 #
-# Two things depend on being on Netlify specifically:
-#   - the studio contact form (Netlify Forms + netlify/functions/submission-created)
-#   - the hourly nudge evaluation (netlify/functions/nudges-cron, scheduled)
-# Moving hosts means replacing both.
+# One thing depends on being on Netlify specifically: the contact form
+# (Netlify Forms + netlify/functions/submission-created). Moving hosts means
+# replacing it.
 
 [build]
   command = "npm run build"

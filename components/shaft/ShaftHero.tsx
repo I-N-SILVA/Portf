@@ -8,7 +8,6 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useTranslation } from "@/lib/i18n";
 import { BOOKING } from "@/lib/booking";
 import { track } from "@/lib/analytics";
-import ShaftDecipher from "./ShaftDecipher";
 import PaperPortrait from "./PaperPortrait";
 import { accentRuns, plain } from "@/lib/accent";
 
@@ -196,19 +195,6 @@ export default function ShaftHero() {
               y: plateY,
             }}
           >
-            <div
-              className="flex items-center justify-between px-3.5 py-2 border-b font-space-mono text-[9px] tracking-[0.24em] uppercase shrink-0 z-20"
-              style={{
-                borderColor: "rgb(var(--shaft-border))",
-                backgroundColor: "rgb(var(--shaft-bg) / 0.9)",
-                color: "rgb(var(--shaft-muted))",
-              }}
-            >
-              <span>Fig. 01 · Ian N. Silva</span>
-              <span style={{ color: "rgb(var(--shaft-muted))" }}>
-                {posterCut ? "[ 静止画 · CUT B ]" : "[ HOVER · CUT A ]"}
-              </span>
-            </div>
 
             <div className="relative flex-1 w-full">
               <PaperPortrait src="/brand-avatar.webp" mx={springX} my={springY} scroll={scrollYProgress} flat={posterCut} />
@@ -219,17 +205,6 @@ export default function ShaftHero() {
               <div className="absolute inset-0 shaft-scanline opacity-20 pointer-events-none" />
             </div>
 
-            <div
-              className="flex items-center justify-between px-3.5 py-2 border-t font-space-mono text-[9px] tracking-[0.24em] uppercase shrink-0 z-20"
-              style={{
-                borderColor: "rgb(var(--shaft-border))",
-                backgroundColor: "rgb(var(--shaft-bg) / 0.92)",
-                color: "rgb(var(--shaft-muted))",
-              }}
-            >
-              <span>MVPs · Landing pages</span>
-              <span>Est. 2026</span>
-            </div>
           </motion.div>
 
           <motion.div
@@ -273,15 +248,15 @@ export default function ShaftHero() {
             {...enter(0.05)}
             className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6"
           >
-            <span className="font-space-mono text-[11px] md:text-[12px] tracking-[0.16em] uppercase" style={{ color: "rgb(var(--shaft-muted))" }}>
+            <span className="text-[13px] md:text-[13px]" style={{ color: "rgb(var(--shaft-muted))" }}>
               {t("hero.eyebrow")}
             </span>
             <Link
               href="/gumpli"
               {...track("gumpli-hero-pill")}
               onClick={() => playSound("click")}
-              className="inline-flex items-center gap-2 border px-2.5 py-1 font-space-mono text-[10px] uppercase tracking-[0.16em] transition-colors hover:border-[rgb(var(--shaft-crimson))] hover:text-[rgb(var(--shaft-cream))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--shaft-crimson))]"
-              style={{ borderColor: "rgb(var(--shaft-border))", color: "rgb(var(--shaft-cream-dim))" }}
+              className="inline-flex items-center gap-2 text-[13px] underline underline-offset-4 transition-colors hover:text-[rgb(var(--shaft-cream))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--shaft-crimson))]"
+              style={{ color: "rgb(var(--shaft-cream-dim))" }}
             >
               Currently building Gumpli
             </Link>
@@ -325,7 +300,6 @@ export default function ShaftHero() {
                 className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out bg-gradient-to-r from-transparent via-white/25 to-transparent"
               />
               <span className="relative">{t("hero.cta")}</span>
-              <span aria-hidden="true" className="relative transition-transform duration-200 group-hover:translate-x-1.5">→</span>
             </a>
             <button
               type="button"
@@ -341,51 +315,19 @@ export default function ShaftHero() {
               }}
             >
               {t("hero.viewWork")}
-              <span aria-hidden="true">↓</span>
             </button>
           </motion.div>
 
           <motion.p
             {...enter(0.5)}
-            className="mt-6 flex items-center gap-2.5 font-space-mono text-[11px] tracking-[0.14em] uppercase"
+            className="mt-6 flex items-center gap-2.5 text-[13px]"
             style={{ color: "rgb(var(--shaft-muted))" }}
           >
-            <span aria-hidden="true" className="h-1.5 w-1.5" style={{ backgroundColor: "rgb(var(--shaft-crimson))" }} />
             {t("hero.note")}
           </motion.p>
         </div>
       </div>
 
-      {/* ── Scroll cue ── */}
-      <motion.button
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3, delay: 0.7 }}
-        onClick={() => {
-          playSound("click");
-          document.getElementById("shaft-archive")?.scrollIntoView({ behavior: "smooth" });
-        }}
-        className="absolute bottom-6 md:bottom-8 left-6 md:left-16 lg:left-24 hidden md:flex items-center gap-4 z-20"
-        aria-label="Scroll to the work"
-      >
-        <motion.div
-          animate={reduceMotion ? undefined : { y: [0, 7, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          className="w-px h-10"
-          style={{ backgroundColor: "rgb(var(--shaft-crimson))" }}
-        />
-        <span className="font-space-mono text-[10px] tracking-[0.3em] uppercase" style={{ color: "rgb(var(--shaft-muted))" }}>
-          <ShaftDecipher text={t("hero.scroll")} />
-        </span>
-      </motion.button>
-
-      <div
-        className="absolute bottom-6 md:bottom-8 right-6 md:right-16 lg:right-24 hidden md:block font-space-mono text-[10px] tracking-[0.3em] uppercase z-20"
-        style={{ color: "rgb(var(--shaft-muted))" }}
-        aria-hidden="true"
-      >
-        {t("hero.scene")}
-      </div>
     </section>
   );
 }

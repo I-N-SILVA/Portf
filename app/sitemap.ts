@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { caseStudies } from "@/lib/client-content";
 import { ROUTED_LOCALES, localePath } from "@/lib/locales";
 import { routes, siteUrl } from "@/lib/routes";
 
@@ -63,12 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: page === "compare" ? 0.7 : 0.3,
-    })),
-    ...caseStudies.map((study) => ({
-      url: siteUrl(routes.studio.work(study.slug)),
-      lastModified: now,
-      changeFrequency: "yearly" as const,
-      priority: 0.7,
     })),
   ];
 }

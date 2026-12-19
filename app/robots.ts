@@ -40,10 +40,6 @@ const AI_READERS = [
 
 /** Everything that is signed-in, per-client, or an endpoint rather than a page. */
 const PRIVATE = [
-  "/c/",
-  "/admin",
-  "/portal",
-  "/login",
   "/auth/",
   "/reset-password",
   "/set-password",

@@ -3,8 +3,7 @@ import { INTAKE_FAQ } from "@/lib/offers";
 import { BOOKING } from "@/lib/booking";
 import { SERVICES } from "@/lib/services";
 import { LAB, PRODUCTS } from "@/lib/work";
-import { caseStudies } from "@/lib/client-content";
-import { routes, siteUrl } from "@/lib/routes";
+import { siteUrl } from "@/lib/routes";
 
 /**
  * /llms.txt — a plain-text brief for language models.
@@ -57,17 +56,6 @@ export function GET(): Response {
     "## The lab (tools Ian builds for himself)",
     "",
     ...LAB.map((l) => `- **${l.name}** (${l.stack.join(", ")}; ${l.status === "oss" ? "open source" : l.status}): ${l.summary}${l.url ? ` ${l.url}` : ""}`),
-    "",
-    "## Case studies",
-    "",
-    ...caseStudies.map(
-      (study) =>
-        `- **${study.headline}** (${study.industry}): ${study.problem} ${siteUrl(routes.studio.work(study.slug))}`,
-    ),
-    "",
-    "## Not for indexing",
-    "",
-    "Client workspaces (/c/*), the client portal and the admin console are private.",
     "",
   ].join("\n");
 

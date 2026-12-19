@@ -91,7 +91,7 @@ export const SERVICES: Record<"mvp" | "landing", Service> = {
     proof: [
       { name: "QLICO", note: "Live product: interactive PDF editions with analytics and Stripe billing", href: "https://folio-liard-nu.vercel.app" },
       { name: "SNAQR", note: "Co-founded: QR menus restaurants edit live", href: "https://snaqr.tech" },
-      { name: "StockSnap", note: "Case study: mobile stocktaking across sites", href: "/studio/work/stocksnap-field-inventory" },
+      { name: "Gumpli", note: "My own Mac app: notarized, sold through a Stripe checkout I built", href: "/gumpli" },
     ],
     faq: [
       { q: "What is the difference between a prototype and an MVP?", a: "A prototype shows the idea. An MVP is used: people sign up, their data is saved, and it runs on your domain. The Sprint delivers the second." },

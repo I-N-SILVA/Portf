@@ -127,7 +127,7 @@ export default function ShaftNav({ visible }: ShaftNavProps) {
                 {isLight ? "◐" : "◑"}
               </span>
               <span
-                className="font-space-mono text-[9px] tracking-[0.18em] uppercase transition-colors group-hover:text-[rgb(var(--shaft-crimson))]"
+                className="text-[13px] transition-colors group-hover:text-[rgb(var(--shaft-crimson))]"
                 style={{ color: "rgb(var(--shaft-muted))" }}
               >
                 {isLight ? "DARK" : "LIGHT"}
@@ -151,7 +151,7 @@ export default function ShaftNav({ visible }: ShaftNavProps) {
                   ⌐
                 </span>
                 <span
-                  className="font-space-mono text-[8px] tracking-[0.25em] uppercase font-bold"
+                  className="text-[8px]"
                   style={{ color: "rgb(var(--shaft-cream))" }}
                 >
                   {locale.toUpperCase()}
@@ -196,7 +196,7 @@ export default function ShaftNav({ visible }: ShaftNavProps) {
                         }}
                       >
                         <span
-                          className="font-space-mono text-[8px] tracking-[0.2em] uppercase"
+                          className="text-[8px]"
                           style={{
                             color:
                               locale === l.code
@@ -235,10 +235,10 @@ export default function ShaftNav({ visible }: ShaftNavProps) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => playSound("click")}
-          className="fixed top-6 right-8 z-[101] hidden md:inline-flex min-h-10 items-center gap-2 px-5 py-2.5 font-space-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--shaft-cream))]"
+          className="fixed top-6 right-8 z-[101] hidden md:inline-flex min-h-10 items-center gap-2 px-5 py-2.5 text-[13px] transition-transform duration-150 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[rgb(var(--shaft-cream))]"
           style={{ backgroundColor: "rgb(var(--shaft-crimson))", color: "#fff" }}
         >
-          {t("nav.book")} <span aria-hidden="true">→</span>
+          {t("nav.book")}
         </a>
       )}
 
@@ -288,7 +288,7 @@ export default function ShaftNav({ visible }: ShaftNavProps) {
                     aria-label={`Go to ${t(ch.key)}`}
                   >
                     <span
-                      className="font-space-mono text-[8px] tracking-[0.3em] uppercase transition-all duration-100"
+                      className="text-[8px] transition-all duration-100"
                       style={{
                         color: isActive
                           ? "rgb(var(--shaft-cream))"
