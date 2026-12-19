@@ -23,12 +23,14 @@ const themes = [
 const buildFaqs = (price: GumpliPrice) => [
   { question: "Can I get Gumpli now?", answer: `Yes. Gumpli 0.1.7 is a universal Mac build (Apple Silicon and Intel, macOS 14 or later), signed with Developer ID and notarized by Apple. Complete the ${price.display} checkout above to get your personal licence reference and instant DMG download.` },
   { question: "What happens when history expires?", answer: "Clips saved in a Pack are protected from ordinary history expiration. Removing a clip from one Pack removes that membership. Deleting a clip everywhere removes it from all Packs." },
-  { question: "What does lifetime mean?", answer: price.isLaunch ? `A single ${price.display} launch payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates. The launch price ends on ${price.launchEndsLabel}, then it is ${price.regularDisplay}.` : `A single ${price.display} payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates.` },
+  { question: "What does lifetime mean?", answer: price.isLaunch ? `A single ${price.display} payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates. The ${price.phaseName.toLowerCase()} runs until ${price.launchEndsLabel}, then it's ${price.nextDisplay}. The regular price is ${price.regularDisplay}.` : `A single ${price.display} payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates.` },
   { question: "Does it work on iPhone and iPad?", answer: "The current release focuses on Mac. iPhone, iPad and personal sync are in development and are not yet included in the Mac download. On mobile, importing a clipboard and saving through the share sheet are deliberate actions, rather than continuous background capture." },
   { question: "What about privacy?", answer: "Local use is the starting point. Capture controls, app exclusions and retention settings help you decide what to keep. Review the settings before capturing sensitive information. The demo uses sample content, and this website never reads your clipboard." },
 ];
 
-export default function GumpliLanding({ contactEmail, price }: { contactEmail: string; price: GumpliPrice }) {
+export interface GumpliGift { code: string; total: number; remaining: number | null; endsLabel: string }
+
+export default function GumpliLanding({ contactEmail, price, gift = null }: { contactEmail: string; price: GumpliPrice; gift?: GumpliGift | null }) {
   const faqs = buildFaqs(price);
   const [motionPaused, setMotionPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -42,16 +44,16 @@ export default function GumpliLanding({ contactEmail, price }: { contactEmail: s
   const emailHref = `mailto:${contactEmail}?subject=Gumpli%20Mac%20support&body=Hi%20Ian%2C%20I%E2%80%99m%20getting%20in%20touch%20about%20Gumpli.%0A%0AMy%20Mac%20and%20macOS%20version%3A%20`;
   const paused = motionPaused || reducedMotion || hidden;
 
-  const startCheckout = async () => {
+  const startCheckout = async (claimGift = false) => {
     const directUrl = process.env.NEXT_PUBLIC_GUMPLI_CHECKOUT_URL;
-    if (directUrl) {
+    if (directUrl && !claimGift) {
       window.location.assign(directUrl);
       return;
     }
     setCheckoutLoading(true);
     setCheckoutError(null);
     try {
-      const response = await fetch("/api/gumpli/checkout", { method: "POST" });
+      const response = await fetch("/api/gumpli/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gift: claimGift }) });
       const data = (await response.json()) as { url?: string; error?: string };
       if (!response.ok || !data.url) {
         setCheckoutError(data.error || "Unable to open checkout right now.");
@@ -114,6 +116,13 @@ export default function GumpliLanding({ contactEmail, price }: { contactEmail: s
     <div className={styles.page} data-motion-paused={paused}>
       <FilmWipeIn />
       <FilmWipeOut />
+      {gift && (
+        <a href="#lifetime" className={styles.giftRibbon} {...track("gumpli-gift-ribbon")}>
+          <span aria-hidden="true">🎁</span>
+          <span><strong>Christmas gift:</strong> the first {gift.total} people get Gumpli free with code <code>{gift.code}</code>{gift.remaining !== null && <> · <strong>{gift.remaining} left</strong></>}</span>
+          <span className={styles.giftRibbonCta}>Claim yours</span>
+        </a>
+      )}
       <header className={styles.header}>
         <Link href="/gumpli" className={styles.wordmark} aria-label="Gumpli home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -162,8 +171,8 @@ export default function GumpliLanding({ contactEmail, price }: { contactEmail: s
         </section>
 
         <section id="lifetime" className={styles.lifetimeSection} aria-labelledby="lifetime-title">
-          <div className={styles.lifetimeCopy}><h2 id="lifetime-title">One payment.<br />Keep using Gumpli.</h2><p>{price.isLaunch ? "Launch lifetime personal licence" : "Lifetime personal licence"} — pay once and get all new updates as Gumpli grows.</p><a href="#questions" className={styles.textLink}>Read the lifetime details</a></div>
-          <div className={styles.priceCard}><span className={styles.priceLabel}>{price.isLaunch ? "Launch lifetime offer" : "Lifetime licence"}</span><p className={styles.price}>{price.display}<span>one time</span></p>{price.isLaunch && <p className={styles.regularPrice}>Launch price until {price.launchEndsLabel}, then {price.regularDisplay}</p>}<ul><li><Check size={15} /> Your personal clipboard library</li><li><Check size={15} /> Packs and personalisation</li><li><Check size={15} /> All future personal updates</li><li><Check size={15} /> No subscription or licence expiry</li></ul><button type="button" onClick={startCheckout} disabled={checkoutLoading} className={styles.primaryButton} {...track("gumpli-checkout-click", { location: "price-card" })}>{checkoutLoading ? "Opening checkout…" : `Buy lifetime — ${price.display}`}</button>{checkoutError && <p className={styles.priceNote} role="alert" style={{ color: "#9c3d70" }}>{checkoutError}</p>}<p className={styles.priceNote}>Instant notarized Mac DMG download after checkout. <Link href="/gumpli/refunds">14-day refunds</Link>.</p></div>
+          <div className={styles.lifetimeCopy}><h2 id="lifetime-title">One payment.<br />Keep using Gumpli.</h2><p>Lifetime personal licence — pay once and get all new updates as Gumpli grows.</p><a href="#questions" className={styles.textLink}>Read the lifetime details</a></div>
+          <div className={styles.priceCard}><span className={styles.priceLabel}>{price.phaseName}</span><p className={styles.price}>{price.display}<span>one time</span></p>{price.isLaunch && <p className={styles.regularPrice}>Until {price.launchEndsLabel}, then {price.nextDisplay}. Regular price {price.regularDisplay}.</p>}<ul><li><Check size={15} /> Your personal clipboard library</li><li><Check size={15} /> Packs and personalisation</li><li><Check size={15} /> All future personal updates</li><li><Check size={15} /> No subscription or licence expiry</li></ul><button type="button" onClick={() => startCheckout(false)} disabled={checkoutLoading} className={styles.primaryButton} {...track("gumpli-checkout-click", { location: "price-card" })}>{checkoutLoading ? "Opening checkout…" : `Buy lifetime — ${price.display}`}</button>{gift && <button type="button" onClick={() => startCheckout(true)} disabled={checkoutLoading} className={styles.giftButton} {...track("gumpli-gift-claim", { location: "price-card" })}>🎁 Claim a free copy{gift.remaining !== null ? ` (${gift.remaining} of ${gift.total} left)` : ""}</button>}{checkoutError && <p className={styles.priceNote} role="alert" style={{ color: "#9c3d70" }}>{checkoutError}</p>}<p className={styles.priceNote}>Instant notarized Mac DMG download after checkout. <Link href="/gumpli/refunds">14-day refunds</Link>.</p></div>
         </section>
 
         <section id="questions" className={styles.faqSection} aria-labelledby="faq-title"><div><h2 id="faq-title">Before you try it.</h2></div><div className={styles.faqList}>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<ChevronDown size={18} /></summary><p>{faq.answer}</p></details>)}</div></section>

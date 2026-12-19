@@ -32,6 +32,7 @@ export default async function GumpliSuccessPage({
   let customerEmail: string | null = null;
   let downloadPath: string | null = null;
   let licenceCode: string | null = null;
+  let isGift = false;
   const dmgConfigured = Boolean(process.env.GUMPLI_DMG_URL);
 
   if (sessionId && process.env.STRIPE_SECRET_KEY) {
@@ -44,6 +45,7 @@ export default async function GumpliSuccessPage({
       ) {
         paid = true;
         customerEmail = session.customer_details?.email ?? null;
+        isGift = session.amount_total === 0;
         licenceCode = deriveGumpliLicenceCode(session.id);
         const token = signGumpliDownloadToken(session.id, customerEmail);
         downloadPath = `/api/gumpli/download?token=${encodeURIComponent(token)}`;
@@ -82,8 +84,10 @@ export default async function GumpliSuccessPage({
                 You’re in. <em>Good stuff sticks.</em>
               </h1>
               <p className={styles.lede}>
-                Your lifetime licence for Gumpli is ready
-                {customerEmail ? (
+                {isGift ? "Merry Christmas, this one’s on Ian. Your" : "Your"} lifetime licence for Gumpli is ready
+                {isGift ? (
+                  "."
+                ) : customerEmail ? (
                   <>
                     . A receipt is on its way to <strong>{customerEmail}</strong>.
                   </>

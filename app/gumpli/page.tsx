@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { getGumpliPrice } from "@/lib/gumpli/pricing";
+import { getGumpliGiftStatus } from "@/lib/gumpli/gift";
 import GumpliLanding from "@/components/gumpli/GumpliLanding";
 import { CLIENT_SITE } from "@/lib/client-content";
 
-/** Hourly, so the launch price ends on time without a deploy. */
-export const revalidate = 3600;
+/** Every 5 minutes: price phases end on time and the free-copy count stays fresh. */
+export const revalidate = 300;
 
 export function generateMetadata(): Metadata {
   const price = getGumpliPrice();
   return {
   title: { absolute: "Gumpli | Good stuff sticks." },
-  description: `A little staying power for your Mac. Recover what you copied, keep useful things in Packs, and make your clipboard feel like yours. ${price.isLaunch ? "Launch lifetime offer" : "Lifetime licence"} ${price.display}.`,
+  description: `A little staying power for your Mac. Recover what you copied, keep useful things in Packs, and make your clipboard feel like yours. ${price.phaseName} ${price.display}.`,
   alternates: { canonical: "https://iamnsilva.me/gumpli" },
   openGraph: {
     title: "Gumpli | Good stuff sticks.",
@@ -24,6 +25,7 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function GumpliPage() {
-  return <GumpliLanding contactEmail={CLIENT_SITE.EMAIL} price={getGumpliPrice()} />;
+export default async function GumpliPage() {
+  const gift = await getGumpliGiftStatus();
+  return <GumpliLanding contactEmail={CLIENT_SITE.EMAIL} price={getGumpliPrice()} gift={gift} />;
 }

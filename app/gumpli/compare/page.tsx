@@ -39,7 +39,7 @@ export default function GumpliComparePage() {
           <tbody>
             <tr>
               <th scope="row">Price</th>
-              <td className={styles.us}><strong>{price.display} once</strong>{price.isLaunch && <> (launch price until {price.launchEndsLabel})</>}</td>
+              <td className={styles.us}><strong>{price.display} once</strong>{price.isLaunch && <> ({price.phaseName.toLowerCase()} until {price.launchEndsLabel})</>}</td>
               <td>About $30 a year, or a pricier lifetime option</td>
               <td>Free and open source; paid on the App Store</td>
               <td>Free</td>

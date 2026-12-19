@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getGumpliPrice } from "@/lib/gumpli/pricing";
+import { GUMPLI_GIFT, isGiftWindowOpen } from "@/lib/gumpli/gift";
 import { getStripe } from "@/lib/stripe/server";
 import {
   GUMPLI_CURRENCY,
@@ -26,12 +27,20 @@ export async function POST(request: NextRequest) {
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
     request.nextUrl.origin;
 
+  // The "claim a free copy" button posts { gift: true }. Stripe enforces the
+  // 50-use cap and the expiry on the coupon itself; this only applies it.
+  const body = (await request.json().catch(() => ({}))) as { gift?: unknown };
+  const gift = body.gift === true && isGiftWindowOpen();
+
   try {
     const price = getGumpliPrice();
     const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      allow_promotion_codes: true,
+      // Stripe allows either a pre-applied discount or the code box, not both.
+      ...(gift
+        ? { discounts: [{ promotion_code: GUMPLI_GIFT.promotionCodeId }] }
+        : { allow_promotion_codes: true }),
       customer_creation: "if_required",
       line_items: [
         {
@@ -63,6 +72,13 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ url: session.url });
   } catch (err) {
+    if (gift) {
+      // Almost always: all 50 claimed, or the offer has ended.
+      return NextResponse.json(
+        { error: `All ${GUMPLI_GIFT.total} free Christmas copies have been claimed. Gumpli is still ${getGumpliPrice().display}.`, giftGone: true },
+        { status: 410 },
+      );
+    }
     reportError(err, { source: "gumpli-checkout" });
     return NextResponse.json(
       { error: "Could not start checkout right now. Please try again." },
