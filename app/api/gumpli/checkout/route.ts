@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
             unit_amount: price.pence,
             product_data: {
               name: GUMPLI_PRODUCT_NAME,
-              description: `${price.isLaunch ? `One-time launch offer (${price.display})` : `One-time payment (${price.display})`}. Universal macOS 14+ DMG (${GUMPLI_VERSION}) + all future personal updates.`,
+              description: `${price.isLaunch ? `${price.phaseName} (${price.display})` : `One-time payment (${price.display})`}. Universal macOS 14+ DMG (${GUMPLI_VERSION}) + all future personal updates.`,
             },
           },
           quantity: 1,
