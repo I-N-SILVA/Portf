@@ -174,7 +174,7 @@ export default async function GumpliSuccessPage({
         </section>
       </main>
 
-      <footer className={styles.footer}>Gumpli · Good stuff sticks. Made by Ian Silva.</footer>
+      <footer className={styles.footer}>Gumpli · Good stuff sticks. Made by Ian Silva. · <Link href="/gumpli/licence">Licence</Link> · <Link href="/gumpli/refunds">14-day refunds</Link> · <Link href="/gumpli/privacy">Privacy</Link></footer>
     </div>
   );
 }

@@ -7,6 +7,7 @@ import OrbitHero from "@/components/ui/orbit-cards-hero";
 import ParallaxStripSlider, { type Slide } from "@/components/ui/parallax-strip-slider";
 import { FilmWipeIn, FilmWipeOut } from "@/components/shaft/FilmWipe";
 import { track } from "@/lib/analytics";
+import type { GumpliPrice } from "@/lib/gumpli/pricing";
 import styles from "./gumpli.module.css";
 
 const slides: Slide[] = [
@@ -19,15 +20,16 @@ const themes = [
   { name: "Good ideas", emoji: "✦", color: "#e5eddf", text: "A home for a little inspiration." },
   { name: "For later", emoji: "♡", color: "#ffdae7", text: "Keep it for your future self." },
 ];
-const faqs = [
-  { question: "Can I get Gumpli now?", answer: "Yes. Gumpli 0.1.7 is a universal Mac build (Apple Silicon and Intel, macOS 14 or later), signed with Developer ID and notarized by Apple. Complete the £8.88 launch checkout above to get your personal licence reference and instant DMG download." },
+const buildFaqs = (price: GumpliPrice) => [
+  { question: "Can I get Gumpli now?", answer: `Yes. Gumpli 0.1.7 is a universal Mac build (Apple Silicon and Intel, macOS 14 or later), signed with Developer ID and notarized by Apple. Complete the ${price.display} checkout above to get your personal licence reference and instant DMG download.` },
   { question: "What happens when history expires?", answer: "Clips saved in a Pack are protected from ordinary history expiration. Removing a clip from one Pack removes that membership. Deleting a clip everywhere removes it from all Packs." },
-  { question: "What does lifetime mean?", answer: "A single £8.88 launch payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates (regular price will be £29 later)." },
+  { question: "What does lifetime mean?", answer: price.isLaunch ? `A single ${price.display} launch payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates. The launch price ends on ${price.launchEndsLabel}, then it is ${price.regularDisplay}.` : `A single ${price.display} payment gives you a personal lifetime licence with no subscription or expiry, including all new personal updates.` },
   { question: "Does it work on iPhone and iPad?", answer: "The current release focuses on Mac. iPhone, iPad and personal sync are in development and are not yet included in the Mac download. On mobile, importing a clipboard and saving through the share sheet are deliberate actions, rather than continuous background capture." },
   { question: "What about privacy?", answer: "Local use is the starting point. Capture controls, app exclusions and retention settings help you decide what to keep. Review the settings before capturing sensitive information. The demo uses sample content, and this website never reads your clipboard." },
 ];
 
-export default function GumpliLanding({ contactEmail }: { contactEmail: string }) {
+export default function GumpliLanding({ contactEmail, price }: { contactEmail: string; price: GumpliPrice }) {
+  const faqs = buildFaqs(price);
   const [motionPaused, setMotionPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(true);
   const [hidden, setHidden] = useState(false);
@@ -120,7 +122,7 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
         <nav aria-label="Gumpli navigation" className={styles.nav}><a href="#how-it-sticks">The app</a><a href="#your-gumpli">Make it yours</a><a href="#lifetime">Lifetime</a></nav>
         <div className={styles.headerActions}>
           <button type="button" className={styles.motionToggle} onClick={toggleMotion} aria-pressed={motionPaused} aria-label={reducedMotion ? "Reduced motion enabled by your device" : motionPaused ? "Resume page motion" : "Pause page motion"} disabled={reducedMotion} title={reducedMotion ? "Following your device’s Reduce Motion setting" : motionPaused ? "Resume motion" : "Pause motion"}>{paused ? <Play size={14} /> : <Pause size={14} />}<span>{reducedMotion ? "Reduced motion" : motionPaused ? "Motion paused" : "Motion on"}</span></button>
-          <a className={styles.navCta} href="#lifetime">Get Gumpli — £8.88</a>
+          <a className={styles.navCta} href="#lifetime">Get Gumpli — {price.display}</a>
         </div>
       </header>
       <main id="main">
@@ -160,8 +162,8 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
         </section>
 
         <section id="lifetime" className={styles.lifetimeSection} aria-labelledby="lifetime-title">
-          <div className={styles.lifetimeCopy}><h2 id="lifetime-title">One payment.<br />Keep using Gumpli.</h2><p>Launch lifetime personal licence — pay once and get all new updates as Gumpli grows.</p><a href="#questions" className={styles.textLink}>Read the lifetime details</a></div>
-          <div className={styles.priceCard}><span className={styles.priceLabel}>Launch lifetime offer</span><p className={styles.price}>£8.88<span>one time</span></p><p className={styles.regularPrice}>Later price: £29 GBP</p><ul><li><Check size={15} /> Your personal clipboard library</li><li><Check size={15} /> Packs and personalisation</li><li><Check size={15} /> All future personal updates</li><li><Check size={15} /> No subscription or licence expiry</li></ul><button type="button" onClick={startCheckout} disabled={checkoutLoading} className={styles.primaryButton} {...track("gumpli-checkout-click", { location: "price-card" })}>{checkoutLoading ? "Opening checkout…" : "Buy lifetime — £8.88"}</button>{checkoutError && <p className={styles.priceNote} role="alert" style={{ color: "#9c3d70" }}>{checkoutError}</p>}<p className={styles.priceNote}>Instant notarized Mac DMG download after checkout.</p></div>
+          <div className={styles.lifetimeCopy}><h2 id="lifetime-title">One payment.<br />Keep using Gumpli.</h2><p>{price.isLaunch ? "Launch lifetime personal licence" : "Lifetime personal licence"} — pay once and get all new updates as Gumpli grows.</p><a href="#questions" className={styles.textLink}>Read the lifetime details</a></div>
+          <div className={styles.priceCard}><span className={styles.priceLabel}>{price.isLaunch ? "Launch lifetime offer" : "Lifetime licence"}</span><p className={styles.price}>{price.display}<span>one time</span></p>{price.isLaunch && <p className={styles.regularPrice}>Launch price until {price.launchEndsLabel}, then {price.regularDisplay}</p>}<ul><li><Check size={15} /> Your personal clipboard library</li><li><Check size={15} /> Packs and personalisation</li><li><Check size={15} /> All future personal updates</li><li><Check size={15} /> No subscription or licence expiry</li></ul><button type="button" onClick={startCheckout} disabled={checkoutLoading} className={styles.primaryButton} {...track("gumpli-checkout-click", { location: "price-card" })}>{checkoutLoading ? "Opening checkout…" : `Buy lifetime — ${price.display}`}</button>{checkoutError && <p className={styles.priceNote} role="alert" style={{ color: "#9c3d70" }}>{checkoutError}</p>}<p className={styles.priceNote}>Instant notarized Mac DMG download after checkout. <Link href="/gumpli/refunds">14-day refunds</Link>.</p></div>
         </section>
 
         <section id="questions" className={styles.faqSection} aria-labelledby="faq-title"><div><h2 id="faq-title">Before you try it.</h2></div><div className={styles.faqList}>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}<ChevronDown size={18} /></summary><p>{faq.answer}</p></details>)}</div></section>
@@ -172,7 +174,7 @@ export default function GumpliLanding({ contactEmail }: { contactEmail: string }
           <h2 id="access-title">Need help or have a question?</h2><p>Email Ian with your Mac model and macOS version.<br />He’ll help you get sorted.</p><a className={styles.primaryButton} href={emailHref} {...track("gumpli-alpha-click", { location: "footer-cta" })}>Email Ian for support</a><span className={styles.accessNote}>Opens your email app.</span>
         </section>
       </main>
-      <footer className={styles.footer}><Link href="/" className={styles.textLink}><ArrowLeft size={14} /> Back to Ian Silva</Link><span>Gumpli · Good stuff sticks.</span><a href="#questions">Privacy & questions</a></footer>
+      <footer className={styles.footer}><Link href="/" className={styles.textLink}><ArrowLeft size={14} /> Back to Ian Silva</Link><span>Gumpli · Good stuff sticks.</span><nav aria-label="Gumpli details" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}><Link href="/gumpli/compare">Compare</Link><Link href="/gumpli/licence">Licence</Link><Link href="/gumpli/refunds">14-day refunds</Link><Link href="/gumpli/privacy">Privacy</Link></nav></footer>
 
       <dialog ref={dialog} onKeyDown={containDemoFocus} className={styles.demoDialog} aria-labelledby="gumpli-demo-title" onClose={() => { video.current?.pause(); setDemoOpen(false); }} onClick={(event) => { if (event.target === event.currentTarget) closeDemo(); }}>
         <div className={styles.demoDialogInner}>

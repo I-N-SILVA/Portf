@@ -58,6 +58,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     },
+    ...["compare", "licence", "refunds", "privacy"].map((page) => ({
+      url: siteUrl(`/gumpli/${page}`),
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: page === "compare" ? 0.7 : 0.3,
+    })),
     ...caseStudies.map((study) => ({
       url: siteUrl(routes.studio.work(study.slug)),
       lastModified: now,

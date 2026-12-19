@@ -1,8 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-export const GUMPLI_PRICE_PENCE = 888;
-export const GUMPLI_REGULAR_PRICE_GBP = 29;
 export const GUMPLI_CURRENCY = "gbp";
 export const GUMPLI_PRODUCT_NAME = "Gumpli — Lifetime Personal Licence (Mac)";
 export const GUMPLI_VERSION = "0.1.7";

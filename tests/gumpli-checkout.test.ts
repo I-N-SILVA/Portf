@@ -4,8 +4,6 @@ vi.mock("server-only", () => ({}));
 
 import {
   GUMPLI_CURRENCY,
-  GUMPLI_PRICE_PENCE,
-  GUMPLI_REGULAR_PRICE_GBP,
   deriveGumpliLicenceCode,
   signGumpliDownloadToken,
   verifyGumpliDownloadToken,
@@ -26,10 +24,8 @@ describe("gumpli checkout helpers", () => {
     }
   });
 
-  it("uses £8.88 launch pricing and £29 regular pricing in GBP", () => {
+  it("prices in GBP", () => {
     expect(GUMPLI_CURRENCY).toBe("gbp");
-    expect(GUMPLI_PRICE_PENCE).toBe(888);
-    expect(GUMPLI_REGULAR_PRICE_GBP).toBe(29);
   });
 
   it("signs and verifies a valid download token", () => {

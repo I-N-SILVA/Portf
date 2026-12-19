@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { getGumpliPrice } from "@/lib/gumpli/pricing";
 import { getStripe } from "@/lib/stripe/server";
 import {
   GUMPLI_CURRENCY,
-  GUMPLI_PRICE_PENCE,
   GUMPLI_PRODUCT_NAME,
   GUMPLI_VERSION,
 } from "@/lib/gumpli/checkout";
@@ -27,6 +27,7 @@ export async function POST(request: NextRequest) {
     request.nextUrl.origin;
 
   try {
+    const price = getGumpliPrice();
     const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -36,10 +37,10 @@ export async function POST(request: NextRequest) {
         {
           price_data: {
             currency: GUMPLI_CURRENCY,
-            unit_amount: GUMPLI_PRICE_PENCE,
+            unit_amount: price.pence,
             product_data: {
               name: GUMPLI_PRODUCT_NAME,
-              description: `One-time launch offer (£8.88). Universal macOS 14+ DMG (${GUMPLI_VERSION}) + all future personal updates.`,
+              description: `${price.isLaunch ? `One-time launch offer (${price.display})` : `One-time payment (${price.display})`}. Universal macOS 14+ DMG (${GUMPLI_VERSION}) + all future personal updates.`,
             },
           },
           quantity: 1,
