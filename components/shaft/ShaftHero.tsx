@@ -283,8 +283,7 @@ export default function ShaftHero() {
               className="inline-flex items-center gap-2 border px-2.5 py-1 font-space-mono text-[10px] uppercase tracking-[0.16em] transition-colors hover:border-[rgb(var(--shaft-crimson))] hover:text-[rgb(var(--shaft-cream))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--shaft-crimson))]"
               style={{ borderColor: "rgb(var(--shaft-border))", color: "rgb(var(--shaft-cream-dim))" }}
             >
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "rgb(var(--shaft-crimson))" }} />
-              Building Gumpli →
+              Currently building Gumpli
             </Link>
           </motion.div>
 

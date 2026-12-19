@@ -36,16 +36,6 @@ function Mono({ children, color = "--shaft-muted" }: { children: React.ReactNode
   );
 }
 
-function Rule({ label }: { label: string }) {
-  return (
-    <div className="flex items-center gap-4">
-      <div className="h-px w-10 shrink-0" style={{ backgroundColor: "rgb(var(--shaft-crimson))" }} />
-      <Mono>{label}</Mono>
-      <div className="h-px flex-1" style={{ backgroundColor: "rgb(var(--shaft-border))" }} />
-    </div>
-  );
-}
-
 export default function ShaftCall() {
   const { t } = useTranslation();
   const { playSound } = useSoundEffects();
@@ -74,7 +64,6 @@ export default function ShaftCall() {
     <section id="shaft-call" className="relative scroll-mt-20" style={{ backgroundColor: "rgb(var(--shaft-bg))" }}>
       {/* ── Book ── */}
       <div className="px-6 md:px-16 lg:px-24 pt-20 md:pt-28">
-        <Rule label={t("call.section")} />
 
         {/*
           Three grid items, not two: title, booking card, steps. On phones
@@ -105,7 +94,7 @@ export default function ShaftCall() {
                     style={{ backgroundColor: "rgb(var(--shaft-surface))" }}
                   >
                     <span className="font-playfair text-[28px] leading-none sm:text-[44px]" style={{ color: "rgb(var(--shaft-muted))" }}>
-                      {String(n).padStart(2, "0")}
+                      {n}.
                     </span>
                     <div>
                       <p className="text-[16px] font-semibold sm:mt-5 sm:text-[17px]" style={{ color: "rgb(var(--shaft-cream))" }}>
@@ -217,9 +206,6 @@ export default function ShaftCall() {
                       onClick={() => setOpenFaq(open ? null : n)}
                       className="flex w-full items-baseline gap-5 py-6 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--shaft-cream))]"
                     >
-                      <span className="font-space-mono text-[12px]" style={{ color: "rgb(var(--shaft-muted))" }}>
-                        {String(n).padStart(2, "0")}
-                      </span>
                       <span
                         className="flex-1 font-playfair text-[22px] md:text-[26px] font-bold leading-tight transition-colors"
                         style={{ color: open ? "rgb(var(--shaft-cream))" : "rgb(var(--shaft-cream-dim))" }}
@@ -337,7 +323,7 @@ export default function ShaftCall() {
           style={{ borderColor: "rgb(var(--shaft-border))" }}
         >
           <span className="font-space-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: "rgb(var(--shaft-muted))" }}>
-            © {new Date().getFullYear()} Ian N. Silva · {t("footer.rights")}
+            © {new Date().getFullYear()} Ian N. Silva. {t("footer.rights")}
           </span>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 font-space-mono text-[11px] uppercase tracking-[0.14em]">
             <button
@@ -351,7 +337,7 @@ export default function ShaftCall() {
               {soundOn ? t("footer.sound.on") : t("footer.sound.off")}
             </button>
             <a href="#main" className="transition-opacity hover:opacity-70" style={{ color: "rgb(var(--shaft-muted))" }}>
-              {t("footer.top")} ↑
+              {t("footer.top")}
             </a>
           </div>
         </div>

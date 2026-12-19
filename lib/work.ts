@@ -10,7 +10,7 @@ import type { Project } from "@/components/ui/scroll-stacking-cards";
 export const PRODUCTS: Project[] = [
   {
     name: "SNAQR",
-    role: "Co-founder · SaaS",
+    role: "Co-founder, SaaS",
     summary: "QR menus for restaurants. Build the menu, print the code, and update prices or photos live—no designer or reprint needed.",
     url: "https://snaqr.tech",
     display: "snaqr.tech",
@@ -19,7 +19,7 @@ export const PRODUCTS: Project[] = [
   },
   {
     name: "Heart Priestess",
-    role: "Client build · Live",
+    role: "Client build, live",
     summary: "Custom landing page for Florentina, a London tarot & yoga practitioner—interactive card-draw deck, offerings, gallery and booking.",
     url: "https://florita.me",
     display: "florita.me",
@@ -28,8 +28,8 @@ export const PRODUCTS: Project[] = [
   },
   {
     name: "Gumpli",
-    role: "Creator · macOS alpha",
-    summary: "Native Mac clipboard manager with searchable history, colour-coded Packs, and a Quick Shelf that keeps reusable clips from expiring.",
+    role: "My Mac app, on sale",
+    summary: "Clipboard manager with searchable history, colour-coded Packs and a Quick Shelf for clips you reuse. Pay once, no subscription.",
     url: "/gumpli",
     display: "iamnsilva.me/gumpli",
     image: "/gumpli/search.png",
@@ -37,7 +37,7 @@ export const PRODUCTS: Project[] = [
   },
   {
     name: "NOTCHY",
-    role: "Creator · Open source",
+    role: "Open source",
     summary: "Native macOS app tracking Claude, Codex and Gemini usage limits right in the MacBook notch. Local-first, MIT-licensed.",
     url: "https://notchylimit.com",
     display: "notchylimit.com",

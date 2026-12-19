@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { routes } from "@/lib/routes";
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useRef, useState, type MouseEvent } from "react";
 import { useTranslation } from "@/lib/i18n";
 import Accent from "./Accent";
@@ -36,15 +36,11 @@ function Corners() {
 
 
 export default function ShaftOffers() {
-  const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
   const { playSound } = useSoundEffects();
   const reduceMotion = useReducedMotion();
   const [tier, setTier] = useState<MvpTier>("auth");
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
-  const watermarkY = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
 
   const active = MVP_TIERS.find((x) => x.id === tier)!;
 
@@ -75,25 +71,12 @@ export default function ShaftOffers() {
 
   return (
     <section
-      ref={sectionRef}
       id="shaft-offers"
       className="relative scroll-mt-20 overflow-hidden py-20 md:py-28"
       style={{ backgroundColor: "rgb(var(--shaft-bg))" }}
     >
-      <motion.div
-        aria-hidden="true"
-        className="absolute right-0 top-10 font-playfair font-black leading-none pointer-events-none select-none shaft-glitch"
-        style={{ fontSize: "clamp(120px, 22vw, 320px)", color: "rgb(var(--shaft-surface))", y: watermarkY }}
-      >
-        03
-      </motion.div>
 
       <div className="relative z-10 px-6 md:px-16 lg:px-24">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="h-px w-10 shrink-0" style={{ backgroundColor: "rgb(var(--shaft-crimson))" }} />
-          <Mono>{t("offers.section")}</Mono>
-          <div className="h-px flex-1" style={{ backgroundColor: "rgb(var(--shaft-border))" }} />
-        </div>
         <h2
           className="font-playfair font-black leading-[0.95] tracking-tight max-w-[900px]"
           style={{ color: "rgb(var(--shaft-cream))", fontSize: "clamp(40px, 5.6vw, 84px)" }}
@@ -123,8 +106,7 @@ export default function ShaftOffers() {
             className="flex items-center justify-between gap-4 border-b px-7 py-3 lg:px-10"
             style={{ borderColor: "rgb(var(--shaft-border))" }}
           >
-            <Mono>{t("mvp.file")}</Mono>
-            <span className="hidden sm:inline"><Mono>{t("mvp.own")}</Mono></span>
+            <Mono>{t("mvp.own")}</Mono>
           </div>
 
           <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
@@ -248,7 +230,7 @@ export default function ShaftOffers() {
                 className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 font-space-mono text-[11px] uppercase tracking-[0.16em] transition-colors hover:text-[rgb(var(--shaft-cream))]"
                 style={{ color: "rgb(var(--shaft-muted))" }}
               >
-                {t("offers.mvpMore")} <span aria-hidden="true">→</span>
+                {t("offers.mvpMore")}
               </Link>
             </div>
           </div>
@@ -298,20 +280,19 @@ export default function ShaftOffers() {
         <p className="mt-4 text-[14px]" style={{ color: "rgb(var(--shaft-muted))" }}>
           {t("landing.note")}{" "}
           <Link href={routes.services.landing} className="underline underline-offset-4 transition-colors hover:text-[rgb(var(--shaft-cream))]">
-            {t("offers.landingMore")} →
+            {t("offers.landingMore")}
           </Link>
         </p>
 
         <motion.blockquote
           {...reveal(2)}
-          className="mt-10 border-l-2 pl-5 py-1 md:pl-7"
-          style={{ borderColor: "rgb(var(--shaft-crimson))" }}
+          className="mt-10 py-1"
         >
           <p className="font-playfair text-[20px] md:text-[24px] leading-snug" style={{ color: "rgb(var(--shaft-cream))" }}>
             “I am really happy with the webpage, it exceeded my expectations and was delivered in time. I highly recommend it if you want something that works and it’s efficient. I also appreciate the suggestions to my initial idea, that made the process really enjoyable and enriched.”
           </p>
           <footer className="mt-2 font-space-mono text-[11px] uppercase tracking-[0.16em]" style={{ color: "rgb(var(--shaft-muted))" }}>
-            Florentina · Heart Priestess ·{" "}
+            Florentina, Heart Priestess, London. Landing page at{" "}
             <a
               href="https://florita.me"
               target="_blank"

@@ -130,7 +130,7 @@ function Lab() {
           className="inline-flex min-h-11 items-center gap-2 font-space-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:text-[rgb(var(--shaft-cream))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--shaft-crimson))]"
           style={muted}
         >
-          {t("archive.labMore")} <span aria-hidden="true">→</span>
+          {t("archive.labMore")}
         </Link>
       </div>
     </div>
@@ -141,7 +141,6 @@ function LabCard({ item, index }: { item: LabItem; index: number }) {
   const { t } = useTranslation();
   const featured = index === 0;
   const muted = { color: "rgb(var(--shaft-muted))" };
-  const code = `L-${String(index + 1).padStart(2, "0")}`;
 
   /* Featured: tall card spanning two columns and three rows. Others: on lg, a compact row. */
   const liClass = featured
@@ -166,13 +165,7 @@ function LabCard({ item, index }: { item: LabItem; index: number }) {
       </div>
       <div className={`flex flex-col ${featured ? "p-5 md:p-6 lg:flex-none" : "flex-1 p-4 md:p-5"}`}>
         <div className="flex items-center justify-between gap-3 font-space-mono text-[10px] uppercase tracking-[0.18em]" style={muted}>
-          <span>{code}</span>
-          <span className="inline-flex items-center gap-1.5">
-            {item.status === "live" && (
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "rgb(var(--shaft-crimson))" }} />
-            )}
-            {t(STATUS_KEY[item.status])}
-          </span>
+          <span>{t(STATUS_KEY[item.status])}</span>
         </div>
         <h4
           className={`mt-2 font-playfair font-black ${featured ? "text-[22px] md:text-[28px]" : "text-[19px]"}`}
@@ -196,7 +189,7 @@ function LabCard({ item, index }: { item: LabItem; index: number }) {
         </ul>
         {item.url ? (
           <span className="mt-4 font-space-mono text-[11px] uppercase tracking-[0.16em]" style={muted}>
-            {t("archive.labOpen")} →
+            {t("archive.labOpen")} {item.name}
           </span>
         ) : (
           <a
@@ -205,7 +198,7 @@ function LabCard({ item, index }: { item: LabItem; index: number }) {
             className="mt-3 inline-flex min-h-11 items-center font-space-mono text-[11px] uppercase tracking-[0.16em] transition-colors hover:text-[rgb(var(--shaft-cream))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[rgb(var(--shaft-crimson))]"
             style={muted}
           >
-            {t("archive.labDemo")} →
+            {t("archive.labDemo")}
           </a>
         )}
       </div>
@@ -249,16 +242,6 @@ export default function ShaftArchive() {
       style={{ backgroundColor: "rgb(var(--shaft-bg))" }}
     >
       <div className="px-6 md:px-14 lg:px-20">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="h-px w-10 shrink-0" style={{ backgroundColor: "rgb(var(--shaft-crimson))" }} />
-          <span
-            className="font-space-mono text-[11px] tracking-[0.2em] uppercase"
-            style={{ color: "rgb(var(--shaft-muted))" }}
-          >
-            {t("archive.section")}
-          </span>
-          <div className="h-px flex-1" style={{ backgroundColor: "rgb(var(--shaft-border))" }} />
-        </div>
 
         <h2
           className="font-playfair font-black tracking-tight"

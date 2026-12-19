@@ -10,7 +10,7 @@ export const salesEn: Record<string, string> = {
   "intertitle.subtitle": "BUILDER · BEHAVIOURAL ECONOMICS",
 
   // Hero
-  "hero.eyebrow": "Ian N. Silva · builder, trained in behavioural economics",
+  "hero.eyebrow": "Ian N. Silva, builder, trained in behavioural economics",
   "hero.title": "Websites, MVPs and automations people actually use.",
   "hero.sub": "I design and build launch pages, working prototypes and AI automations for founders and small teams. Fixed prices, shipped in days or weeks, with real numbers after launch.",
   "hero.cta": "Book a free 20-min call",
@@ -71,7 +71,7 @@ export const salesEn: Record<string, string> = {
 
 export const salesPt: Record<string, string> = {
   "intertitle.subtitle": "BUILDER · ECONOMIA COMPORTAMENTAL",
-  "hero.eyebrow": "Ian N. Silva · builder, formado em economia comportamental",
+  "hero.eyebrow": "Ian N. Silva, builder, formado em economia comportamental",
   "hero.title": "Sites, MVPs e automações que as pessoas usam de verdade.",
   "hero.sub": "Desenho e construo landing pages, protótipos funcionais e automações com IA para founders e equipes pequenas. Preço fixo, entregue em dias ou semanas, com números reais depois do lançamento.",
   "hero.cta": "Agendar conversa grátis de 20 min",
@@ -115,7 +115,7 @@ export const salesPt: Record<string, string> = {
 
 export const salesEs: Record<string, string> = {
   "intertitle.subtitle": "BUILDER · ECONOMÍA DEL COMPORTAMIENTO",
-  "hero.eyebrow": "Ian N. Silva · builder, formado en economía del comportamiento",
+  "hero.eyebrow": "Ian N. Silva, builder, formado en economía del comportamiento",
   "hero.title": "Webs, MVPs y automatizaciones que la gente usa de verdad.",
   "hero.sub": "Diseño y construyo landing pages, prototipos funcionales y automatizaciones con IA para founders y equipos pequeños. Precio fijo, entregado en días o semanas, con números reales tras el lanzamiento.",
   "hero.cta": "Reservar llamada gratis de 20 min",
@@ -159,7 +159,7 @@ export const salesEs: Record<string, string> = {
 
 export const salesJa: Record<string, string> = {
   "intertitle.subtitle": "ビルダー · 行動経済学",
-  "hero.eyebrow": "Ian N. Silva · 行動経済学を学んだビルダー",
+  "hero.eyebrow": "Ian N. Silva, 行動経済学を学んだビルダー",
   "hero.title": "本当に使われるウェブサイト、MVP、自動化。",
   "hero.sub": "創業者や小さなチームのために、ランディングページ、動くプロトタイプ、AI自動化を設計・開発します。固定価格で、数日から数週間で納品。公開後は実際の数字で効果を確認します。",
   "hero.cta": "無料20分の相談を予約",
@@ -203,7 +203,7 @@ export const salesJa: Record<string, string> = {
 
 export const salesZh: Record<string, string> = {
   "intertitle.subtitle": "构建者 · 行为经济学",
-  "hero.eyebrow": "Ian N. Silva · 受过行为经济学训练的构建者",
+  "hero.eyebrow": "Ian N. Silva, 受过行为经济学训练的构建者",
   "hero.title": "真正有人用的网站、MVP 和自动化。",
   "hero.sub": "我为创始人和小团队设计并开发落地页、可用的原型和 AI 自动化。固定价格，几天到几周交付，上线后用真实数据说话。",
   "hero.cta": "预约免费 20 分钟通话",

@@ -42,7 +42,7 @@ type Panel = {
 const PANELS: Panel[] = [
   { angle: -18, arc: 34, y: -34, height: 84, theme: "mint", emoji: "↗", title: "That good link", detail: "Ready when you need it." },
   { angle: -5, arc: 30, y: 102, height: 76, theme: "lilac", emoji: "💬", title: "Everyday replies", detail: "A Pack for your go-to words." },
-  { angle: 47, arc: 39, y: 44, height: 78, theme: "pink", emoji: "✦", title: "A little inspiration", detail: "Keep the things you love." },
+  { angle: 47, arc: 39, y: 44, height: 78, theme: "pink", emoji: "❝", title: "Saved quote", detail: "Kept in a Pack." },
   { angle: -58, arc: 28, y: 80, height: 90, theme: "pink", emoji: "#", title: "#F55DA8", detail: "Your next favourite colour." },
   { angle: -104, arc: 26, y: -30, height: 86, theme: "lilac", emoji: "✎", title: "A good thought", detail: "Find it again." },
   { angle: 112, arc: 26, y: 116, height: 80, theme: "mint", emoji: "⌘", title: "Your Quick Shelf", detail: "The useful stuff, closer." },
@@ -55,9 +55,10 @@ export interface OrbitHeroProps {
   paused?: boolean;
   onWatchDemo: () => void;
   primaryHref: string;
+  primaryLabel?: string;
 }
 
-export function OrbitHero({ paused = false, onWatchDemo, primaryHref }: OrbitHeroProps) {
+export function OrbitHero({ paused = false, onWatchDemo, primaryHref, primaryLabel = "Get Gumpli" }: OrbitHeroProps) {
   const art = useRef<HTMLDivElement>(null);
   const spinRef = useRef<HTMLDivElement>(null);
   const angleRef = useRef(0);
@@ -123,12 +124,11 @@ export function OrbitHero({ paused = false, onWatchDemo, primaryHref }: OrbitHer
 
   return (
     <section className={styles.hero} aria-labelledby="gumpli-title">
-      <p className={styles.eyebrow}><span className={styles.statusDot} /> A little staying power for your Mac</p>
-      <h1 id="gumpli-title">Good stuff <em>sticks.</em></h1>
-      <p className={styles.heroDescription}>That link. That line. That thing you just copied.<br className={styles.desktopBreak} /> Keep it close with a clipboard that feels like yours.</p>
+      <h1 id="gumpli-title">Good stuff sticks.</h1>
+      <p className={styles.heroDescription}>Gumpli saves what you copy, lets you search it later, and keeps reusable clips in Packs so they don’t expire with your history.</p>
       <div className={styles.heroActions}>
-        <a href={primaryHref} className={styles.primaryButton}>Meet your new clipboard <ArrowRight size={17} /></a>
-        <button type="button" className={styles.secondaryButton} onClick={onWatchDemo}><Play size={14} fill="currentColor" /> Watch the demo <span>25s</span></button>
+        <a href={primaryHref} className={styles.primaryButton}>{primaryLabel} <ArrowRight size={17} /></a>
+        <button type="button" className={styles.secondaryButton} onClick={onWatchDemo}><Play size={14} fill="currentColor" /> See how it works <span>25s</span></button>
       </div>
       <div ref={art} className="gumpli-orbit-art" aria-hidden="true">
         <style>{CSS}</style>
@@ -138,11 +138,10 @@ export function OrbitHero({ paused = false, onWatchDemo, primaryHref }: OrbitHer
           <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
         </div>
         <div className="float-card left">“Wait, where did<br />I copy that?”<small>You can stop asking.</small></div>
-        <div className="float-card right"><span>💬</span><br />Everyday replies<small>One of your favourite Packs.</small></div>
-        <span className="spark">✳</span>
+        <div className="float-card right">Everyday replies<small>One of your favourite Packs.</small></div>
         </div>
       </div>
-      <p className={styles.heroFootnote}><span>Made for Mac</span><span>Personal by design</span><span>A lifetime offer in the making</span></p>
+      <p className={styles.heroFootnote}>A native Mac app. Your library stays on your Mac, and one payment covers future personal updates.</p>
     </section>
   );
 }

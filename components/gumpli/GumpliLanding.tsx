@@ -17,7 +17,7 @@ const slides: Slide[] = [
 ];
 const themes = [
   { name: "Everyday", emoji: "💬", color: "#e9e1f6", text: "Your go-to words, together." },
-  { name: "Good ideas", emoji: "✦", color: "#e5eddf", text: "A home for a little inspiration." },
+  { name: "Good ideas", emoji: "💡", color: "#e5eddf", text: "Ideas, quotes and links worth keeping." },
   { name: "For later", emoji: "♡", color: "#ffdae7", text: "Keep it for your future self." },
 ];
 const buildFaqs = (price: GumpliPrice) => [
@@ -135,7 +135,7 @@ export default function GumpliLanding({ contactEmail, price, gift = null }: { co
         </div>
       </header>
       <main id="main">
-        <OrbitHero paused={paused || demoOpen} onWatchDemo={() => setDemoOpen(true)} primaryHref="#lifetime" />
+        <OrbitHero paused={paused || demoOpen} onWatchDemo={() => setDemoOpen(true)} primaryHref="#lifetime" primaryLabel={`Get Gumpli for ${price.display}`} />
         <div className={styles.introRule}><span>Less “where was it?”</span><ArrowDown size={16} /><span>More “there it is.”</span></div>
 
         <section id="how-it-sticks" className={styles.walkthroughSection} aria-labelledby="walkthrough-title">
@@ -144,11 +144,11 @@ export default function GumpliLanding({ contactEmail, price, gift = null }: { co
             <p>Search History, save to a Pack,<br />and keep favourites on the Quick Shelf.</p>
           </div>
           <ParallaxStripSlider slides={slides} motionPaused={paused} />
-          <p className={styles.sampleNote}><Monitor size={13} /> Actual Mac app captures, with sample content. Private alpha.</p>
+          <p className={styles.sampleNote}><Monitor size={13} /> Actual Mac app captures, with sample content. Gumpli 0.1.7, signed and notarized by Apple.</p>
         </section>
 
         <section id="your-gumpli" className={styles.personalSection} aria-labelledby="personal-title">
-          <div className={styles.personalCopy}><h2 id="personal-title">Your replies.<br />Your links.<br />Your kind of organised.</h2><p>Packs are collections for the clips you reuse. Give each one a name, colour and emoji you recognise.</p><p>Save a reply, a useful address or a link you keep sending. Clips in Packs stay when ordinary history expires.</p><a href="/gumpli/everyday-replies.txt" download className={styles.textLink}>Download example replies</a></div>
+          <div className={styles.personalCopy}><h2 id="personal-title">Packs for the replies and links you reuse.</h2><p>Packs are collections for the clips you reuse. Give each one a name, colour and emoji you recognise.</p><p>Save a reply, a useful address or a link you keep sending. Clips in Packs stay when ordinary history expires.</p><a href="/gumpli/everyday-replies.txt" download className={styles.textLink}>Download example replies</a></div>
           <div className={styles.packPlayground}>
             <span className={styles.playgroundLabel}>Try a Pack cover</span>
             <div className={styles.packPreview} style={{ background: themes[theme].color }}>
@@ -187,7 +187,7 @@ export default function GumpliLanding({ contactEmail, price, gift = null }: { co
 
       <dialog ref={dialog} onKeyDown={containDemoFocus} className={styles.demoDialog} aria-labelledby="gumpli-demo-title" onClose={() => { video.current?.pause(); setDemoOpen(false); }} onClick={(event) => { if (event.target === event.currentTarget) closeDemo(); }}>
         <div className={styles.demoDialogInner}>
-          <div className={styles.demoHeader}><div><h2 id="gumpli-demo-title">Gumpli in action.</h2><p>25 seconds. Mac alpha. Sample content. No audio.</p></div><button type="button" onClick={closeDemo} aria-label="Close demo" autoFocus><X size={22} /></button></div>
+          <div className={styles.demoHeader}><div><h2 id="gumpli-demo-title">Gumpli in action.</h2><p>25 seconds. Sample content. No audio.</p></div><button type="button" onClick={closeDemo} aria-label="Close demo" autoFocus><X size={22} /></button></div>
           {demoOpen && <video ref={video} controls playsInline preload="metadata" poster="/gumpli/demo-poster.png" aria-label="Gumpli walkthrough: find a clip, save it to a Pack, and personalise your library"><source src="/gumpli/demo.mp4" type="video/mp4" /><track kind="captions" src="/gumpli/demo.vtt" srcLang="en" label="English descriptions" default />Your browser cannot play this video. <a href="/gumpli/demo.mp4">Open the demo</a>.</video>}
           <p className={styles.demoTranscript}><Search size={14} /><span>Find a reply in History → Save to Everyday → Pin to Quick Shelf → Choose a Pack cover. <a href="/gumpli/demo-transcript.txt" download>Read the walkthrough</a></span></p>
         </div>
