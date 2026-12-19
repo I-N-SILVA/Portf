@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Check, Download, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Check, Cpu, Download, HardDrive, ShieldCheck } from "lucide-react";
 import { getStripe } from "@/lib/stripe/server";
 import {
   GUMPLI_DMG_FILENAME,
@@ -10,7 +10,8 @@ import {
   signGumpliDownloadToken,
 } from "@/lib/gumpli/checkout";
 import { CLIENT_SITE } from "@/lib/client-content";
-import styles from "@/components/gumpli/gumpli.module.css";
+import CopyLicence from "./CopyLicence";
+import styles from "./success.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -52,219 +53,128 @@ export default async function GumpliSuccessPage({
     }
   }
 
+  const supportHref = (subject: string) =>
+    `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
+
   return (
-    <div
-      style={{
-        minHeight: "100dvh",
-        background: "#fbf7f2",
-        color: "#221622",
-        padding: "48px 24px",
-        display: "grid",
-        placeItems: "center",
-      }}
-    >
-      <main
-        style={{
-          width: "100%",
-          maxWidth: 640,
-          background: "#fffaf4",
-          border: "1px solid #e6dae0",
-          borderRadius: 20,
-          padding: "40px 36px",
-        }}
-      >
-        <Link
-          href="/gumpli"
-          className={styles.textLink}
-          style={{ marginBottom: 28 }}
-        >
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <Link href="/gumpli" className={styles.wordmark} aria-label="Gumpli home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/gumpli/icon.png" alt="" width={34} height={34} />
+          Gumpli
+        </Link>
+        <Link href="/gumpli" className={styles.back}>
           <ArrowLeft size={14} /> Back to Gumpli
         </Link>
+      </header>
 
-        {paid && downloadPath && licenceCode ? (
-          <>
-            <p
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                fontSize: 13,
-                color: "#6e8159",
-                marginBottom: 12,
-              }}
-            >
-              <Check size={16} /> Payment confirmed — Lifetime Personal Licence
-              (£8.88)
-            </p>
-            <h1
-              style={{
-                fontSize: "clamp(32px, 4vw, 44px)",
-                fontWeight: 500,
-                letterSpacing: "-0.03em",
-                lineHeight: 1.1,
-                marginBottom: 16,
-              }}
-            >
-              You’re in. Gumpli {GUMPLI_VERSION} is ready.
-            </h1>
-            <p
-              style={{
-                fontSize: 15,
-                lineHeight: 1.7,
-                color: "#63565f",
-                marginBottom: 24,
-              }}
-            >
-              {customerEmail ? (
-                <>
-                  Receipt for <strong>{customerEmail}</strong>. Keep your
-                  licence reference below for future updates and support.
-                </>
-              ) : (
-                <>
-                  Keep your licence reference below for future updates and
-                  support.
-                </>
-              )}
-            </p>
+      <main className={styles.main}>
+        <section className={styles.card} aria-labelledby="success-title">
+          {paid && licenceCode ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.mascot} src="/gumpli/icon.png" alt="Gumpli’s pink mascot, smiling" width={76} height={76} />
+              <p className={styles.status}>
+                <Check size={14} strokeWidth={3} /> Payment confirmed
+              </p>
+              <h1 id="success-title" className={styles.title}>
+                You’re in. <em>Good stuff sticks.</em>
+              </h1>
+              <p className={styles.lede}>
+                Your lifetime licence for Gumpli is ready
+                {customerEmail ? (
+                  <>
+                    . A receipt is on its way to <strong>{customerEmail}</strong>.
+                  </>
+                ) : (
+                  "."
+                )}{" "}
+                Keep the reference below for updates and support.
+              </p>
 
-            <div
-              style={{
-                background: "#f1e7ec",
-                border: "1px solid #e0d1dc",
-                borderRadius: 12,
-                padding: "16px 18px",
-                marginBottom: 24,
-              }}
-            >
-              <div style={{ fontSize: 12, color: "#63565f", marginBottom: 4 }}>
-                Personal licence reference
+              <div className={styles.ticket}>
+                <div>
+                  <div className={styles.ticketLabel}>Licence reference</div>
+                  <code className={styles.code}>{licenceCode}</code>
+                </div>
+                <CopyLicence code={licenceCode} />
               </div>
-              <code
-                style={{
-                  fontSize: 18,
-                  fontWeight: 600,
-                  letterSpacing: "0.04em",
-                }}
-              >
-                {licenceCode}
-              </code>
-            </div>
 
-            {dmgConfigured ? (
-              <a
-                href={downloadPath}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 10,
-                  background: "#221622",
-                  color: "#fffaf4",
-                  borderRadius: 100,
-                  padding: "14px 24px",
-                  fontSize: 14,
-                  fontWeight: 500,
-                  textDecoration: "none",
-                }}
-              >
-                <Download size={16} /> Download {GUMPLI_DMG_FILENAME}
-              </a>
-            ) : (
-              <a
-                href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                  `Gumpli ${GUMPLI_VERSION} download (${licenceCode})`,
-                )}`}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 10,
-                  background: "#221622",
-                  color: "#fffaf4",
-                  borderRadius: 100,
-                  padding: "14px 24px",
-                  fontSize: 14,
-                  fontWeight: 500,
-                  textDecoration: "none",
-                }}
-              >
-                Email Ian with {licenceCode} for your installer
-              </a>
-            )}
-
-            <div
-              style={{
-                marginTop: 28,
-                paddingTop: 20,
-                borderTop: "1px solid #e6dae0",
-                fontSize: 13,
-                lineHeight: 1.7,
-                color: "#63565f",
-              }}
-            >
-              <p
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  color: "#221622",
-                  marginBottom: 8,
-                }}
-              >
-                <ShieldCheck size={15} /> Install steps (Notarized Universal
-                Mac)
-              </p>
-              <p>
-                Open <strong>{GUMPLI_DMG_FILENAME}</strong>, drag{" "}
-                <strong>Gumpli</strong> into <strong>Applications</strong>,
-                eject the disk image, then open Gumpli from Applications.
-              </p>
-              <p style={{ marginTop: 8, wordBreak: "break-all", fontSize: 11 }}>
-                SHA-256: <code>{GUMPLI_DMG_SHA256}</code>
-              </p>
-              <p style={{ marginTop: 8 }}>
-                Download link stays active for 24 hours. Need a fresh link?{" "}
-                <a
-                  href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                    `Gumpli download link (${licenceCode})`,
-                  )}`}
-                >
-                  Email {contactEmail}
+              {dmgConfigured && downloadPath ? (
+                <a href={downloadPath} className={styles.download}>
+                  <Download size={18} /> Download Gumpli {GUMPLI_VERSION}
                 </a>
-                .
+              ) : (
+                <a
+                  href={supportHref(`Gumpli ${GUMPLI_VERSION} download (${licenceCode})`)}
+                  className={styles.download}
+                >
+                  Email Ian for your installer
+                </a>
+              )}
+              <p className={styles.meta}>
+                <span><Cpu size={13} /> Universal: Apple Silicon &amp; Intel</span>
+                <span><HardDrive size={13} /> macOS 14 or later</span>
+                <span><ShieldCheck size={13} /> Notarized by Apple</span>
               </p>
-            </div>
-          </>
-        ) : (
-          <>
-            <h1
-              style={{
-                fontSize: "clamp(28px, 4vw, 38px)",
-                fontWeight: 500,
-                letterSpacing: "-0.03em",
-                lineHeight: 1.15,
-                marginBottom: 14,
-              }}
-            >
-              We couldn’t verify that checkout yet.
-            </h1>
-            <p
-              style={{
-                fontSize: 15,
-                lineHeight: 1.7,
-                color: "#63565f",
-                marginBottom: 24,
-              }}
-            >
-              If your card was just charged, refresh in a few seconds or email{" "}
-              <a href={`mailto:${contactEmail}`}>{contactEmail}</a> with your
-              Stripe receipt.
-            </p>
-            <Link href="/gumpli#lifetime" className={styles.textLink}>
-              Return to Gumpli pricing
-            </Link>
-          </>
-        )}
+
+              <ol className={styles.steps}>
+                <li>
+                  <div>
+                    <h3>Open the download</h3>
+                    <p>Double-click <strong>{GUMPLI_DMG_FILENAME}</strong> in your Downloads.</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Drag Gumpli into Applications</h3>
+                    <p>Then eject the disk image. You can bin the .dmg afterwards.</p>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <h3>Open Gumpli and click Open</h3>
+                    <p>
+                      The first time, macOS confirms the app came from the internet and that{" "}
+                      <strong>Apple checked it for malicious software</strong>. That’s the
+                      notarization doing its job. Click <strong>Open</strong> once and it won’t ask again.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+
+              <div className={styles.fine}>
+                <p>
+                  Your download link works for 24 hours. Need a fresh one or a hand with setup?{" "}
+                  <a href={supportHref(`Gumpli support (${licenceCode})`)}>Email Ian</a> with your licence reference.
+                </p>
+                <p>
+                  SHA-256 <code>{GUMPLI_DMG_SHA256}</code>
+                </p>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.mascot} src="/gumpli/icon.png" alt="Gumpli’s pink mascot" width={76} height={76} />
+              <h1 id="success-title" className={styles.title}>
+                We couldn’t verify that checkout <em>yet.</em>
+              </h1>
+              <p className={styles.lede}>
+                If you were just charged, refresh in a few seconds. Still stuck?{" "}
+                <a className={styles.secondary} href={`mailto:${contactEmail}`}>Email Ian</a> with your Stripe receipt and
+                he’ll sort it.
+              </p>
+              <Link href="/gumpli#lifetime" className={styles.secondary}>
+                <ArrowLeft size={14} /> Back to Gumpli pricing
+              </Link>
+            </>
+          )}
+        </section>
       </main>
+
+      <footer className={styles.footer}>Gumpli · Good stuff sticks. Made by Ian Silva.</footer>
     </div>
   );
 }
