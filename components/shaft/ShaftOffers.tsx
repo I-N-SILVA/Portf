@@ -59,15 +59,6 @@ export default function ShaftOffers() {
     setTier(id);
   };
 
-  const reveal = (i: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 18 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-60px" },
-          transition: { duration: 0.5, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] as const },
-        };
 
   return (
     <section
@@ -89,7 +80,6 @@ export default function ShaftOffers() {
 
         {/* ── Featured: MVP Sprint ── */}
         <motion.div
-          {...reveal(0)}
           ref={cardRef}
           onMouseMove={onMove}
           className="group relative mt-14 border"
@@ -238,7 +228,6 @@ export default function ShaftOffers() {
 
         {/* ── Small offer: landing page ── */}
         <motion.div
-          {...reveal(1)}
           className="mt-px grid gap-6 border p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:p-10"
           style={{ borderColor: "rgb(var(--shaft-border))", backgroundColor: "rgb(var(--shaft-bg))" }}
         >
@@ -285,7 +274,6 @@ export default function ShaftOffers() {
         </p>
 
         <motion.blockquote
-          {...reveal(2)}
           className="mt-10 py-1"
         >
           <p className="font-playfair text-[20px] md:text-[24px] leading-snug" style={{ color: "rgb(var(--shaft-cream))" }}>

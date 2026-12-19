@@ -556,15 +556,16 @@ html[data-booted] .shaft-intro-overlay {
                         headlines. Reference: Vercel, basement, Stripe.
    ───────────────────────────────────────────────────────────────────── */
 .shaft-type {
-  --font-playfair: "Newsreader Variable";
+  --font-playfair: "Fraunces Variable";
   --font-inter: "Geist Variable";
   --font-space-mono: "Geist Mono Variable";
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 .shaft-type .font-playfair {
   font-weight: 400;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
 }
 .shaft-type .font-space-mono {
   font-weight: 400;

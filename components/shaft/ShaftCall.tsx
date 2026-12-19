@@ -43,15 +43,6 @@ export default function ShaftCall() {
   const reduceMotion = useReducedMotion();
   const [openFaq, setOpenFaq] = useState<number | null>(1);
 
-  const reveal = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-60px" },
-          transition: { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] as const },
-        };
 
   const nav = [
     { id: "shaft-archive", label: t("nav.archive") },
@@ -74,7 +65,6 @@ export default function ShaftCall() {
         <div className="mt-10 grid gap-10 md:mt-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-14 lg:gap-y-14">
           <div className="lg:col-start-1 lg:row-start-1">
             <motion.h2
-              {...reveal(0)}
               className="font-playfair font-black leading-[0.86] tracking-tighter"
               style={{ color: "rgb(var(--shaft-cream))", fontSize: "clamp(40px, 9vw, 140px)" }}
             >
@@ -84,7 +74,7 @@ export default function ShaftCall() {
             </motion.h2>
           </div>
 
-            <motion.div {...reveal(0.1)} className="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
+            <motion.div className="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
               <Mono>{t("call.steps.title")}</Mono>
               <ol className="mt-6 grid gap-px sm:grid-cols-3">
                 {STEPS.map((n) => (
@@ -111,7 +101,6 @@ export default function ShaftCall() {
 
           {/* Booking card */}
           <motion.aside
-            {...reveal(0.15)}
             className="relative border p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-10 lg:sticky lg:top-28"
             style={{ borderColor: "rgb(var(--shaft-border))", backgroundColor: "rgb(var(--shaft-surface))" }}
           >
@@ -178,7 +167,7 @@ export default function ShaftCall() {
       {/* ── FAQ ── */}
       <div id="shaft-faq" className="scroll-mt-20 px-6 md:px-16 lg:px-24 py-16 md:py-32">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <motion.div {...reveal(0)}>
+          <motion.div>
             <h3
               className="font-playfair font-black leading-[0.95] tracking-tight"
               style={{ color: "rgb(var(--shaft-cream))", fontSize: "clamp(36px, 4.4vw, 64px)" }}
@@ -193,7 +182,7 @@ export default function ShaftCall() {
             </p>
           </motion.div>
 
-          <motion.ul {...reveal(0.08)} className="border-t" style={{ borderColor: "rgb(var(--shaft-border))" }}>
+          <motion.ul className="border-t" style={{ borderColor: "rgb(var(--shaft-border))" }}>
             {FAQ.map((n) => {
               const open = openFaq === n;
               return (

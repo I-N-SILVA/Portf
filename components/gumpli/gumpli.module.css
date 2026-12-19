@@ -1,7 +1,7 @@
 @font-face{font-family:Gumpli Outfit;src:url('/gumpli/outfit-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Gumpli Outfit;src:url('/gumpli/outfit-bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
 /* Gumpli: product-led landing page. Brand palette retained. Decorative loops retired. */
-.page{--paper:#fbf7f0;--ink:#382236;--muted:#71616b;--pink:#f65da8;--line:#e5dcd6;--accent:#893b69;--surface:#f1eae2;--control:#fffcf6;background:var(--paper);color:var(--ink);font-family:'Gumpli Outfit',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-.015em;text-shadow:none;-webkit-font-smoothing:antialiased;isolation:isolate}
+.page{--paper:#ffffff;--ink:#1d181c;--muted:#6b6268;--pink:#f65da8;--line:#ece4e8;--accent:#893b69;--plum:#5e2a4f;--surface:#fdf2f7;--control:#ffffff;background:var(--paper);color:var(--ink);font-family:'Gumpli Outfit',system-ui,sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-.015em;text-shadow:none;-webkit-font-smoothing:antialiased;isolation:isolate}
 .page *, .page *::before, .page *::after{box-sizing:border-box}
 .page :where(h1,h2,h3,p){margin:0}
 .page :where(a,button){-webkit-tap-highlight-color:transparent}
@@ -9,7 +9,7 @@
 .page button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
 .page :where(a,button,summary,[tabindex]):focus-visible{outline:2px solid #893b69;outline-offset:5px}
 .page :where(section[id]){scroll-margin-top:110px}
-.page :where(h1,h2){font-family:'Newsreader Variable',Georgia,serif;font-weight:450;letter-spacing:-.045em;line-height:1.04;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.page :where(h1,h2){font-family:'Fraunces Variable',Georgia,serif;font-weight:560;font-variation-settings:'SOFT' 100,'WONK' 0;letter-spacing:-.04em;line-height:1.04;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .page :where(h1,h2) em{font-weight:400;color:#9c3d70}
 .header{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1440px;margin:auto;padding:23px 5.5%;min-height:91px;background:var(--paper);position:relative;z-index:10;border-bottom:1px solid transparent}
 .wordmark{display:flex;align-items:center;gap:7px;font-size:31px;font-weight:700;letter-spacing:-.05em;flex-shrink:0;line-height:1}
@@ -81,7 +81,7 @@
 .detailsList article h3{font-size:19px;font-weight:400;margin-bottom:7px}
 .detailsList article p{color:var(--muted);font-size:14px;line-height:1.7}
 .detailsList article>span{font-size:10px;color:var(--muted);margin-left:auto;flex-shrink:0;padding-left:15px}
-.lifetimeSection{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:70px;align-items:center;max-width:1250px;margin:0 auto;border-radius:16px;background:#f1e7ec;border:1px solid var(--line);padding:70px 65px;position:relative;overflow:hidden}
+.lifetimeSection{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:70px;align-items:center;max-width:1250px;margin:0 auto;border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:70px 65px;position:relative;overflow:hidden}
 .lifetimeCopy{position:relative;z-index:1}
 .lifetimeCopy h2{font-size:48px;margin:18px 0 25px}
 .lifetimeCopy h2 em{color:#813d66}
@@ -90,7 +90,7 @@
 .lifetimeStamp{font-size:10px;display:inline-flex;align-items:center;gap:7px;background:#fffaf180;border:1px solid #e0d1dc;border-radius:100px;padding:8px 12px;margin-bottom:32px;transform:rotate(-3deg)}
 .priceCard{background:transparent;padding:0 0 0 35px;border-left:1px solid #d6c2cf;position:relative}
 .priceLabel{font-size:14px;color:var(--muted)}
-.price{font-size:72px;letter-spacing:-.07em;line-height:1.2;margin:12px 0 1px!important}
+.price{color:var(--plum);font-size:72px;letter-spacing:-.07em;line-height:1.2;margin:12px 0 1px!important}
 .price>span{font-size:13px;letter-spacing:0;margin-left:15px;color:var(--muted)}
 .regularPrice{font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:20px}
 .priceCard ul{padding:21px 0 24px;margin:0;list-style:none;display:flex;flex-direction:column;gap:12px}
@@ -145,12 +145,12 @@
 .eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;line-height:1.6;color:var(--muted)}
 .hero>.eyebrow{justify-content:center;margin-bottom:23px}
 .statusDot{width:6px;height:6px;border-radius:50%;background:#8a9c75;box-shadow:0 0 0 4px #8a9c7512;flex-shrink:0}
-.hero h1{font-size:clamp(72px,8.6vw,124px);letter-spacing:-.065em;line-height:1.02}
-.hero h1 em{display:inline;color:#9c3d70}
+.hero h1{font-size:clamp(72px,8.6vw,124px);letter-spacing:-.045em;line-height:1.02}
+.hero h1 em{display:inline;color:inherit;font-style:normal}
 .heroDescription{font-size:17px;line-height:1.55;color:var(--muted);margin:24px auto 25px;max-width:560px;padding:0 20px;letter-spacing:-.015em}
 .heroActions{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}
 .primaryButton,.secondaryButton{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 22px;border-radius:100px;font-size:14px;line-height:1.4;transition:transform .18s cubic-bezier(.2,.8,.3,1),background .18s,box-shadow .18s;cursor:pointer}
-.primaryButton{background:var(--ink);color:#fff9f2!important;border:1px solid var(--ink);box-shadow:0 5px 10px -8px #3d2436a0}
+.primaryButton{background:var(--plum);color:#fff!important;border:1px solid var(--plum);box-shadow:0 6px 14px -8px #5e2a4f99}
 .primaryButton:hover{background:#5c3452;box-shadow:0 8px 18px -10px #3d243680;transform:translateY(-2px)}
 .primaryButton svg,.textLink svg,.navCta svg{transition:transform .18s}
 .primaryButton:hover svg,.textLink:hover svg,.navCta:hover svg{transform:translateX(3px)}
