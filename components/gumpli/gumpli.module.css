@@ -29,7 +29,7 @@
 .sectionHeading h2{font-size:clamp(38px,4.2vw,56px)}
 .sectionHeading>p{font-size:16px;color:var(--muted);line-height:1.6;padding-bottom:4px}
 .walkthrough{width:100%;min-width:0}
-.slideTabs{display:flex;justify-content:center;gap:4px;padding:5px;border:1px solid var(--line);background:#f3eee6;border-radius:100px;width:max-content;max-width:100%;margin:0 auto 29px}
+.slideTabs{display:flex;justify-content:center;gap:4px;padding:5px;border:1px solid var(--line);background:#fff;border-radius:100px;width:max-content;max-width:100%;margin:0 auto 29px}
 .slideTabs button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 27px;min-height:43px;border:0;border-radius:100px;background:transparent;font-size:13px;white-space:nowrap;transition:background .16s,box-shadow .16s}
 .slideTabs button>span{font-size:10px;color:var(--muted)}
 .slideTabs button[aria-selected=true]{background:#fffdf9;box-shadow:0 1px 4px #38223612;color:var(--ink)}
@@ -62,7 +62,7 @@
 .packPlayground{background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:24px;position:relative}
 .playgroundLabel{font-size:13px;color:var(--muted)}
 .packPreview{width:100%;min-height:294px;max-width:430px;padding:30px;border-radius:18px 36px 18px 18px;position:relative;overflow:hidden;box-shadow:0 16px 30px -25px #38223675;transition:background .26s ease;border:1px solid #3822360a;display:flex;flex-direction:column}
-.fold{position:absolute;right:0;top:0;width:39px;height:39px;background:linear-gradient(45deg,#ffffff40 50%,#f1eae2 50%);box-shadow:-2px 3px 7px #38223605;border-bottom-left-radius:14px}
+.fold{position:absolute;right:0;top:0;width:39px;height:39px;background:linear-gradient(45deg,#ffffff40 50%,#f3e3eb 50%);box-shadow:-2px 3px 7px #38223605;border-bottom-left-radius:14px}
 .packEmoji{font-size:38px;line-height:1;display:block;margin-bottom:40px;min-height:40px}
 .packPreview h3{font-size:29px;font-weight:400;letter-spacing:-.035em}
 .packPreview p{font-size:13px;margin-top:4px;color:#6f5b6b;min-height:20px}

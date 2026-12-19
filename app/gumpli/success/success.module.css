@@ -1,7 +1,7 @@
 @font-face{font-family:Gumpli Outfit;src:url('/gumpli/outfit-regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Gumpli Outfit;src:url('/gumpli/outfit-bold.ttf') format('truetype');font-weight:700;font-display:swap}
 
-.page{--paper:#fbf7f0;--ink:#382236;--muted:#71616b;--pink:#f65da8;--line:#e5dcd6;--accent:#893b69;--surface:#f1eae2;--card:#fffcf6;
+.page{--paper:#ffffff;--ink:#1d181c;--muted:#71616b;--pink:#f65da8;--line:#e5dcd6;--accent:#893b69;--surface:#fdf2f7;--card:#fffcf6;
   min-height:100dvh;background:radial-gradient(1200px 500px at 50% -120px,#f9dceb 0%,rgba(249,220,235,0) 70%),var(--paper);
   color:var(--ink);font-family:'Gumpli Outfit',system-ui,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;
   display:flex;flex-direction:column}
@@ -22,7 +22,7 @@
 .mascot{display:block;margin:0 0 22px;border-radius:18px;mix-blend-mode:multiply}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4f6a3c;
   background:#e8f0df;border:1px solid #d3e2c4;border-radius:100px;padding:6px 12px 6px 9px;margin-bottom:18px}
-.title{font-family:'Newsreader Variable',Georgia,serif;font-weight:450;font-size:clamp(38px,6vw,54px);letter-spacing:-.045em;line-height:1.02;margin:0 0 14px;text-wrap:balance}
+.title{font-family:'Fraunces Variable',Georgia,serif;font-weight:560;font-variation-settings:'SOFT' 100,'WONK' 0;font-size:clamp(38px,6vw,54px);letter-spacing:-.045em;line-height:1.02;margin:0 0 14px;text-wrap:balance}
 .title em{font-style:italic;color:var(--accent)}
 .lede{font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 28px;max-width:470px}
 .lede strong{color:var(--ink);font-weight:700}

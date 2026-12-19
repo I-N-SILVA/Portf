@@ -8,25 +8,61 @@ import { useEffect, useLayoutEffect, useState } from "react";
 const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const FLAG = "shaft-wipe";
-const CLOSE_MS = 380;
+const CLOSE_MS = 520;
+const EASE = [0.76, 0, 0.24, 1] as const;
+const INK = "#0e0c0d";
+
+interface Destination {
+  name: string;
+  accent: string;
+}
+
+/** What the curtain says and which colour leads it, per destination. */
+function destinationFor(pathname: string, link: HTMLAnchorElement | null): Destination {
+  if (pathname.startsWith("/gumpli")) return { name: "Gumpli", accent: "#f65da8" };
+  if (pathname === "/") return { name: "Ian N. Silva", accent: "#cc1122" };
+  const label = link?.getAttribute("aria-label") || link?.textContent || "";
+  const name = label.replace(/\s+/g, " ").trim().slice(0, 40) || "Loading";
+  return { name, accent: "#cc1122" };
+}
+
+function Label({ name, phase }: { name: string; phase: "in" | "out" }) {
+  return (
+    <motion.div
+      className="absolute inset-0 flex flex-col items-center justify-center gap-3"
+      initial={{ opacity: phase === "in" ? 0 : 1, y: phase === "in" ? 14 : 0 }}
+      animate={{ opacity: phase === "in" ? 1 : 0, y: phase === "in" ? 0 : -18 }}
+      transition={{ duration: 0.32, ease: EASE, delay: phase === "in" ? 0.18 : 0 }}
+    >
+      <span className="font-mono text-[10px] uppercase tracking-[0.3em]" style={{ color: "rgb(255 255 255 / 0.45)" }}>
+        {phase === "in" ? "Opening" : "Now showing"}
+      </span>
+      <span
+        className="text-[clamp(40px,7vw,88px)] leading-none tracking-[-0.03em]"
+        style={{ color: "#f6f1ea", fontFamily: "'Fraunces Variable', Georgia, serif", fontVariationSettings: '"SOFT" 50, "WONK" 1' }}
+      >
+        {name}
+      </span>
+    </motion.div>
+  );
+}
 
 /**
- * Crimson film-wipe between the landing and the case-study pages.
+ * Curtain between the landing and its inner pages.
  *
- * Out: an internal link click inside the landing closes a crimson shutter
- * from the bottom, then navigates. In: the destination page mounts under a
- * closed shutter that lifts away. The pair reads as one cut. External links,
- * new-tab clicks, hash links and reduced motion all skip it, and the whole
- * transition stays under half a second.
+ * Out: an internal link click raises an accent strip with an ink curtain
+ * right behind it, and names the destination, then navigates. In: the new
+ * page mounts under the same curtain, which lifts off ink first, accent
+ * last. External links, new-tab clicks, hash links and reduced motion skip it.
  */
 export function FilmWipeOut() {
   const router = useRouter();
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const [closing, setClosing] = useState(false);
+  const [closing, setClosing] = useState<Destination | null>(null);
 
   useEffect(() => {
-    setClosing(false);
+    setClosing(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -40,9 +76,10 @@ export function FilmWipeOut() {
       const url = new URL(href, window.location.href);
       if (url.pathname === window.location.pathname) return;
       e.preventDefault();
-      setClosing(true);
+      const dest = destinationFor(url.pathname, a);
+      setClosing(dest);
       try {
-        sessionStorage.setItem(FLAG, "1");
+        sessionStorage.setItem(FLAG, JSON.stringify(dest));
       } catch {}
       window.setTimeout(() => router.push(url.pathname + url.search + url.hash), CLOSE_MS);
     };
@@ -53,46 +90,71 @@ export function FilmWipeOut() {
   return (
     <AnimatePresence>
       {closing && (
-        <motion.div
-          aria-hidden="true"
-          className="fixed inset-0 z-[400] pointer-events-none"
-          style={{ backgroundColor: "rgb(204 17 34)", transformOrigin: "bottom" }}
-          initial={{ scaleY: 0 }}
-          animate={{ scaleY: 1 }}
-          transition={{ duration: CLOSE_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
-        />
+        <div aria-hidden="true" className="fixed inset-0 z-[400] pointer-events-none">
+          <motion.div
+            className="absolute inset-0"
+            style={{ backgroundColor: closing.accent }}
+            initial={{ clipPath: "inset(100% 0 0 0)" }}
+            animate={{ clipPath: "inset(0% 0 0 0)" }}
+            transition={{ duration: 0.42, ease: EASE }}
+          />
+          <motion.div
+            className="absolute inset-0"
+            style={{ backgroundColor: INK }}
+            initial={{ clipPath: "inset(100% 0 0 0)" }}
+            animate={{ clipPath: "inset(0% 0 0 0)" }}
+            transition={{ duration: 0.42, ease: EASE, delay: 0.08 }}
+          >
+            <Label name={closing.name} phase="in" />
+          </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );
 }
 
 export function FilmWipeIn() {
-  const [open, setOpen] = useState(false);
+  const [dest, setDest] = useState<Destination | null>(null);
 
   useBeforePaint(() => {
     try {
-      if (sessionStorage.getItem(FLAG) === "1") {
+      const raw = sessionStorage.getItem(FLAG);
+      if (raw) {
         sessionStorage.removeItem(FLAG);
-        // Snap to top while the shutter is still closed so html.scroll-smooth
-        // doesn't visibly scroll the incoming page as the shutter lifts.
+        // Snap to top while the curtain is closed so html.scroll-smooth
+        // doesn't visibly scroll the incoming page as it lifts.
         window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-        setOpen(true);
+        let parsed: Destination = { name: "", accent: "#cc1122" };
+        try {
+          parsed = { ...parsed, ...JSON.parse(raw) };
+        } catch {}
+        setDest(parsed);
       }
     } catch {}
   }, []);
 
   return (
     <AnimatePresence>
-      {open && (
-        <motion.div
-          aria-hidden="true"
-          className="fixed inset-0 z-[400] pointer-events-none"
-          style={{ backgroundColor: "rgb(204 17 34)", transformOrigin: "top" }}
-          initial={{ scaleY: 1 }}
-          animate={{ scaleY: 0 }}
-          transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1], delay: 0.05 }}
-          onAnimationComplete={() => setOpen(false)}
-        />
+      {dest && (
+        <div aria-hidden="true" className="fixed inset-0 z-[400] pointer-events-none">
+          <motion.div
+            className="absolute inset-0"
+            style={{ backgroundColor: dest.accent }}
+            initial={{ clipPath: "inset(0 0 0% 0)" }}
+            animate={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: EASE, delay: 0.3 }}
+            onAnimationComplete={() => setDest(null)}
+          />
+          <motion.div
+            className="absolute inset-0"
+            style={{ backgroundColor: INK }}
+            initial={{ clipPath: "inset(0 0 0% 0)" }}
+            animate={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: EASE, delay: 0.22 }}
+          >
+            {dest.name && <Label name={dest.name} phase="out" />}
+          </motion.div>
+        </div>
       )}
     </AnimatePresence>
   );

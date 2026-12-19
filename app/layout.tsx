@@ -7,8 +7,6 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/syne";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/fraunces/full.css";
-import "@fontsource-variable/newsreader/opsz.css";
-import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@fontsource/space-mono/400.css";

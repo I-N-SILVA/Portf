@@ -21,12 +21,6 @@ const SOCIAL_LABELS: Record<string, string> = {
 
 const FAQ = [1, 2, 3, 4, 5] as const;
 const STEPS = [1, 2, 3] as const;
-const CORNERS = [
-  "left-3 top-3 border-l-2 border-t-2",
-  "right-3 top-3 border-r-2 border-t-2",
-  "left-3 bottom-3 border-l-2 border-b-2",
-  "right-3 bottom-3 border-r-2 border-b-2",
-] as const;
 
 function Mono({ children, color = "--shaft-muted" }: { children: React.ReactNode; color?: string }) {
   return (
@@ -76,12 +70,11 @@ export default function ShaftCall() {
 
             <motion.div className="order-3 lg:order-none lg:col-start-1 lg:row-start-2">
               <Mono>{t("call.steps.title")}</Mono>
-              <ol className="mt-6 grid gap-px sm:grid-cols-3">
+              <ol className="mt-6 grid gap-8 border-t pt-6 sm:grid-cols-3" style={{ borderColor: "rgb(var(--shaft-border))" }}>
                 {STEPS.map((n) => (
                   <li
                     key={n}
-                    className="flex gap-4 p-5 shadow-[0_0_0_1px_rgb(var(--shaft-border))] sm:block sm:p-6"
-                    style={{ backgroundColor: "rgb(var(--shaft-surface))" }}
+                    className="flex gap-4 sm:block"
                   >
                     <span className="font-playfair text-[28px] leading-none sm:text-[44px]" style={{ color: "rgb(var(--shaft-muted))" }}>
                       {n}.
@@ -101,12 +94,9 @@ export default function ShaftCall() {
 
           {/* Booking card */}
           <motion.aside
-            className="relative border p-6 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-10 lg:sticky lg:top-28"
-            style={{ borderColor: "rgb(var(--shaft-border))", backgroundColor: "rgb(var(--shaft-surface))" }}
+            className="relative border-t pt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0 lg:sticky lg:top-28"
+            style={{ borderColor: "rgb(var(--shaft-border))" }}
           >
-            {CORNERS.map((c) => (
-              <span key={c} aria-hidden="true" className={`absolute h-4 w-4 ${c}`} style={{ borderColor: "rgb(var(--shaft-crimson))" }} />
-            ))}
             <Mono>{t("call.card.label")}</Mono>
             <p className="mt-4 font-playfair text-[40px] font-black leading-[1]" style={{ color: "rgb(var(--shaft-cream))" }}>
               {t("call.card.title")}
@@ -114,17 +104,9 @@ export default function ShaftCall() {
             <p className="mt-4 text-[16px] leading-relaxed" style={{ color: "rgb(var(--shaft-cream-dim))" }}>
               {t("call.body")}
             </p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {[1, 2, 3].map((n) => (
-                <li
-                  key={n}
-                  className="border px-3 py-1.5 font-space-mono text-[11px] uppercase tracking-[0.14em]"
-                  style={{ borderColor: "rgb(var(--shaft-border))", color: "rgb(var(--shaft-cream-dim))" }}
-                >
-                  {t(`call.card.meta.${n}`)}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-5 text-[14px]" style={{ color: "rgb(var(--shaft-muted))" }}>
+              {[1, 2, 3].map((n) => t(`call.card.meta.${n}`)).join(". ")}.
+            </p>
             <a
               href={BOOKING.fitCall}
                 {...track("book-call", { location: "call-section" })}

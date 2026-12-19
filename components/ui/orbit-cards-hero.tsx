@@ -137,8 +137,6 @@ export function OrbitHero({ paused = false, onWatchDemo, primaryHref, primaryLab
           <img className="mascot" src="/gumpli/icon.png" alt="" width={338} height={338} fetchPriority="high" />
           <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
         </div>
-        <div className="float-card left">“Wait, where did<br />I copy that?”<small>You can stop asking.</small></div>
-        <div className="float-card right">Everyday replies<small>One of your favourite Packs.</small></div>
         </div>
       </div>
       <p className={styles.heroFootnote}>A native Mac app. Your library stays on your Mac, and one payment covers future personal updates.</p>
