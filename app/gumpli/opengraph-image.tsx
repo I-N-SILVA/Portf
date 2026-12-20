@@ -1,19 +1,14 @@
-import { ImageResponse } from "next/og";
-import { OgCard, OG_CONTENT_TYPE, OG_SIZE } from "@/components/og/OgCard";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const alt = "Gumpli | Good stuff sticks.";
-export const size = OG_SIZE;
-export const contentType = OG_CONTENT_TYPE;
+export const alt =
+  "Gumpli: Good stuff sticks. Clipboard history for Mac, beside the pink Gumpli mascot.";
+export const size = { width: 1200, height: 630 };
+export const contentType = "image/png";
 
-export default function Image() {
-  return new ImageResponse(
-    (
-      <OgCard
-        eyebrow="Mac App · Private Alpha"
-        title="Gumpli — A clipboard worth keeping."
-        subtitle="Find text, links and images you copied earlier. Save favourites in Packs so they stay beyond your history."
-      />
-    ),
-    size,
-  );
+export default async function Image() {
+  const card = await readFile(join(process.cwd(), "public/gumpli/social-card.png"));
+  return new Response(new Uint8Array(card), {
+    headers: { "Content-Type": contentType },
+  });
 }
