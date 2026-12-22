@@ -139,3 +139,31 @@ test("an unknown path renders the styled 404, not Next's default", async ({ page
   expect(res?.status()).toBe(404);
   await expect(page.getByText(/nothing filed here/i)).toBeVisible();
 });
+
+test("Gumpli serves the campaign card to social crawlers", async ({ request }) => {
+  const canonical = "https://iamnsilva.me/gumpli";
+  const imagePath = "/gumpli/social-card-v2.png";
+  const page = await request.get("/gumpli", {
+    headers: { "User-Agent": "Twitterbot/1.0" },
+  });
+  expect(page.ok()).toBe(true);
+
+  const head = (await page.text()).split("</head>", 1)[0];
+  expect(head).toContain(`rel="canonical" href="${canonical}"`);
+  expect(head.match(/property="og:image" content="[^"]+"/g)).toEqual([
+    `property="og:image" content="https://iamnsilva.me${imagePath}"`,
+  ]);
+  expect(head).toContain(`name="twitter:image" content="https://iamnsilva.me${imagePath}"`);
+  expect(head).toContain('name="twitter:card" content="summary_large_image"');
+
+  const image = await request.get(imagePath);
+  expect(image.ok()).toBe(true);
+  expect(image.headers()["content-type"]).toBe("image/png");
+  const png = await image.body();
+  expect(png.subarray(12, 16).toString()).toBe("IHDR");
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+
+  const previous = await request.get("/gumpli/opengraph-image?cached", { maxRedirects: 0 });
+  expect(previous.status()).toBe(307);
+  expect(new URL(previous.headers().location, canonical).pathname).toBe(imagePath);
+});

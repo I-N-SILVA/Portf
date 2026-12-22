@@ -112,6 +112,8 @@ const nextConfig: NextConfig = {
       // On the old clients.* subdomain a pitch room was just /p/<slug>, so the
       // legacy-host redirect lands those on /studio/p/<slug>. Finish the hop.
       { source: '/studio/p/:slug', destination: '/c/:slug', permanent: true },
+      // Keep the old Gumpli share-image URL working for cached cards.
+      { source: '/gumpli/opengraph-image', destination: '/gumpli/social-card-v2.png', permanent: false },
       // Common typo for /gumpli.
       { source: '/glumpi', destination: '/gumpli', permanent: true },
     ];
