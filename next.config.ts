@@ -24,16 +24,6 @@ const nextConfig: NextConfig = {
     ),
   },
 
-  /**
-   * lib/og.tsx reads the hero plates off disk to inline them into the share
-   * cards. File tracing cannot see through `path.join`, so name them here or
-   * they are absent from the serverless bundle and every card 500s.
-   */
-  outputFileTracingIncludes: {
-    "/c/[slug]/opengraph-image": ["./public/og/**"],
-    "/studio/work/[study]/opengraph-image": ["./public/og/**"],
-  },
-
   images: {
     // No remote patterns: every image the site renders is served from
     // /public. Adding a host here also means adding it to img-src in
@@ -94,8 +84,7 @@ const nextConfig: NextConfig = {
   /**
    * Permanent redirects from the pre-slug URL scheme. These run before
    * middleware, so they cost nothing on the hot path and can be cached by the
-   * CDN. The one path that can't live here is /portal/* — resolving it needs
-   * the session, so it's handled by app/portal/[[...rest]]/page.tsx.
+   * CDN. These legacy redirects are kept separate from the retired portal.
    */
   async redirects() {
     return [
