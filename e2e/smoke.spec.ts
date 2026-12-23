@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { portfolioProjects } from "@/lib/placeholder-content";
+import { LAB, PRODUCTS } from "@/lib/work";
 
 /**
  * The pages a stranger can reach must render their own content in the initial
@@ -16,9 +16,14 @@ test("the landing page ships real content without running JavaScript", async ({
 
   const html = await page.content();
   expect(html).toContain('id="main"');
-  // Something from each major section, so this fails if the page regresses to
-  // rendering only its chrome.
-  expect(html).toMatch(/StockSnap|Promptuous|Content Engine/);
+  // Check actual server-rendered section content, not strings buried in
+  // Next's serialized data. The old portfolio examples are retired.
+  const main = page.locator("#main");
+  await expect(main.locator("#shaft-hero h1")).toHaveText(/MVPs and websites people actually use/i);
+  await expect(main.locator("#shaft-archive h2")).toHaveText(/selected work/i);
+  await expect(main.locator("#shaft-archive").getByRole("heading", { name: "Gumpli", exact: true })).toBeAttached();
+  await expect(main.locator("#shaft-offers h2")).toHaveText(/working product in weeks/i);
+  await expect(main.locator("#shaft-call h2")).toHaveText(/book the\s*call/i);
   expect(html.length).toBeGreaterThan(20_000);
 
   await context.close();
@@ -64,23 +69,24 @@ test("portfolio puts proof before supporting detail", async ({ page }) => {
     "shaft-offers",
     "shaft-call",
   ]);
-  for (const project of portfolioProjects) {
-    await expect(page.getByRole("heading", { name: project.title, exact: true })).toBeAttached();
+  const archive = page.locator("#shaft-archive");
+  // Both responsive variants should expose the current proof and lab items
+  // as accessible headings; the inactive variant is hidden.
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const item of [...PRODUCTS, ...LAB]) {
+      await expect(archive.getByRole("heading", { name: item.name, exact: true })).toHaveCount(1);
+    }
   }
-
 });
 
-test("case-study records serve, and the retired studio landing does not", async ({
-  request,
-}) => {
-  // The records are still reachable — a client's pitch page links to them.
-  const record = await request.get("/studio/work/stocksnap-field-inventory");
-  expect(record.status()).toBe(200);
-
-  // The landing they used to sit under is gone, and nothing redirects
-  // anywhere on its behalf.
-  const landing = await request.get("/studio", { maxRedirects: 0 });
-  expect(landing.status()).toBe(404);
+test("retired studio and project pages stay retired", async ({ request }) => {
+  // de1f02e intentionally removed these routes, including the case studies.
+  // Keep checking them so stale pages cannot accidentally be made public.
+  for (const path of ["/studio", "/studio/work/stocksnap-field-inventory", "/projects/8"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(404);
+  }
 });
 
 test("every translated landing page is server-rendered in its language", async ({
@@ -119,10 +125,14 @@ test("private areas are noindex at the header level", async ({ request }) => {
   }
 });
 
-test("portal entry preserves its destination through sign-in", async ({ request }) => {
-  const response = await request.get("/portal", { maxRedirects: 0 });
-  expect(response.status()).toBe(307);
-  expect(response.headers().location).toBe("/login?next=%2Fportal");
+test("retired portal and auth routes do not expose a sign-in or private pages", async ({ request }) => {
+  for (const path of ["/portal", "/portal/messages", "/admin", "/c/acme", "/login"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(404);
+    if (path !== "/login") {
+      expect(response.headers()["x-robots-tag"], path).toContain("noindex");
+    }
+  }
 });
 
 test("security headers are present on every response", async ({ request }) => {

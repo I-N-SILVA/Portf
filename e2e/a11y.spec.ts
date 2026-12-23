@@ -12,7 +12,7 @@ import { introFinished } from "./helpers";
 const PUBLIC_PAGES = [
   { path: "/", name: "portfolio" },
   { path: "/ja", name: "portfolio (Japanese)" },
-  { path: "/c/acme", name: "sample pitch page" },
+  { path: "/c/acme", name: "retired pitch page (styled 404)", status: 404 },
 ];
 
 for (const page of PUBLIC_PAGES) {
@@ -21,7 +21,8 @@ for (const page of PUBLIC_PAGES) {
     // its background and can create contrast failures that disappear once
     // the entrance animation completes.
     await p.emulateMedia({ reducedMotion: "reduce" });
-    await p.goto(page.path, { waitUntil: "domcontentloaded" });
+    const response = await p.goto(page.path, { waitUntil: "domcontentloaded" });
+    expect(response?.status()).toBe(page.status ?? 200);
     // The landing page opens on an intro; let it finish so axe sees the page
     // a visitor actually reads rather than the boot screen.
     await introFinished(p);

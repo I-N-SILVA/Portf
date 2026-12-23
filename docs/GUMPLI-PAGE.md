@@ -18,7 +18,7 @@ npm run dev -- --hostname 127.0.0.1 --port 4368
 # Open http://127.0.0.1:4368/gumpli
 
 npm run typecheck
-npx eslint app/gumpli/page.tsx components/gumpli components/ui/orbit-cards-hero.tsx components/ui/edge-blur-marquee-hero.tsx components/ui/parallax-strip-slider.tsx
+npx eslint app/gumpli/page.tsx components/gumpli components/ui/orbit-cards-hero.tsx components/ui/parallax-strip-slider.tsx
 npm run build
 npm start -- --hostname 127.0.0.1 --port 4368
 ```
