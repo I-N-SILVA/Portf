@@ -167,3 +167,26 @@ test("Gumpli serves the campaign card to social crawlers", async ({ request }) =
   expect(previous.status()).toBe(307);
   expect(new URL(previous.headers().location, canonical).pathname).toBe(imagePath);
 });
+
+
+test("Gumpli has a visible local OpenLaunch badge in the footer", async ({ page, request }) => {
+  const response = await request.get("/gumpli");
+  expect(response.ok()).toBeTruthy();
+  const html = await response.text();
+  expect(html).toContain('href="https://openlaunch.co"');
+  expect(html).toContain('/gumpli/openlaunch-badge.webp');
+  const badgeImage = await request.get("/gumpli/openlaunch-badge.webp");
+  expect(badgeImage.ok()).toBeTruthy();
+  expect(badgeImage.headers()['content-type']).toContain('image/webp');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/gumpli");
+  const badge = page.locator('footer').getByRole('link', { name: 'Featured on OpenLaunch' });
+  await badge.scrollIntoViewIfNeeded();
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveAttribute('href', 'https://openlaunch.co');
+  await expect(badge).toHaveAttribute('rel', 'noopener');
+  const box = await badge.boundingBox();
+  expect(box?.width).toBeLessThan(160);
+  expect(box?.x).toBeGreaterThanOrEqual(0);
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(390);
+});

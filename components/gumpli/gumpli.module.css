@@ -126,6 +126,9 @@
 .footer{max-width:1250px;margin:auto;padding:22px 0 34px;display:flex;align-items:center;justify-content:space-between;gap:25px;color:var(--muted);font-size:11px}
 .footer>.textLink{font-size:11px;border:0;padding:0}
 .footer>a:last-child{display:flex;gap:8px;align-items:center}
+.directoryBadge{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.directoryBadge img{height:36px;width:auto;display:block}
+.directoryBadge:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
 .demoDialog{border:1px solid #e2d7d9;padding:0;border-radius:22px;width:calc(100% - 48px);max-width:1120px;max-height:calc(100dvh - 48px);background:var(--paper);color:var(--ink);margin:auto;overflow:auto;box-shadow:0 30px 100px #130d1f60}
 .demoDialog::backdrop{background:#211721bd;backdrop-filter:blur(10px)}
 .demoDialogInner{padding:22px}
