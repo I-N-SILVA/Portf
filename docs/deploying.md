@@ -1,5 +1,40 @@
 # Deploying
 
+## Cloudflare Workers
+
+The existing Next.js app builds for Workers using OpenNext. The free setup uses
+Workers Static Assets for the share card, video, thumbnails and app bundles.
+
+1. Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`,
+   `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_TIDYCAL_FIT_CALL` in the build
+   environment. Use the URL the site will actually serve.
+2. Set the same public values on the Worker at runtime. Add existing values for
+   `STRIPE_SECRET_KEY`, `GUMPLI_DOWNLOAD_SECRET` and `GUMPLI_DMG_URL` as Worker
+   secrets. Preserve the download secret so existing signed links and licence
+   references still work. The Netlify Secrets Controller returns masked values.
+   Set the originals from the team's secret store.
+   If checkout is still on the original host, set
+   `NEXT_PUBLIC_GUMPLI_STORE_URL=https://iamnsilva.me/gumpli#lifetime` when
+   building the workers.dev preview. Clear it in the custom-domain build.
+3. Run `npm ci`, `npm run build:cloudflare` and `npm run deploy:cloudflare`.
+   Use `npm run preview:cloudflare` to check a built release locally.
+4. Verify a normal page, the Gumpli page and campaign image with a social crawler
+   user agent, the legacy share-image redirect, the Stripe handoff, and the
+   protected download route. The current portfolio form submits through the
+   Supabase server action.
+
+For the custom domain, add `iamnsilva.me` to the Gumpli Cloudflare account on
+Free. Stage the current website DNS records and the four `clients.iamnsilva.me`
+NS delegation records before changing the Namecheap nameservers. After the
+zone activates, attach the Worker to the apex. Keep the existing `www` redirect
+to the apex. Build with `NEXT_PUBLIC_SITE_URL=https://iamnsilva.me` and verify
+the production share image after the cutover.
+
+[Cloudflare nameserver setup](https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/)
+and [Workers custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+
+## Netlify deployment notes
+
 Everything runs on **one origin**. No subdomains to create, no extra
 certificates to wait on. DNS needs exactly one record: the apex.
 

@@ -14,6 +14,7 @@ export function getStripe(): Stripe {
   if (cached) return cached;
   cached = new Stripe(
     requireEnv("STRIPE_SECRET_KEY", "Billing and the customer portal need it."),
+    { httpClient: Stripe.createFetchHttpClient() },
   );
   return cached;
 }

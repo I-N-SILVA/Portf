@@ -39,6 +39,7 @@ const nextConfig: NextConfig = {
     // /public. Adding a host here also means adding it to img-src in
     // lib/security/csp.ts, so the two stay empty together.
     remotePatterns: [],
+    unoptimized: process.env.CLOUDFLARE_BUILD === '1',
   },
 
   /**

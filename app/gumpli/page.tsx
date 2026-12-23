@@ -4,7 +4,8 @@ import { getGumpliGiftStatus } from "@/lib/gumpli/gift";
 import GumpliLanding from "@/components/gumpli/GumpliLanding";
 import { CLIENT_SITE } from "@/lib/client-content";
 
-const PAGE_URL = "https://iamnsilva.me/gumpli";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") || "https://iamnsilva.me";
+const PAGE_URL = new URL("/gumpli", SITE_URL).href;
 const SOCIAL_TITLE = "Gumpli | Clipboard history for Mac";
 const SOCIAL_DESCRIPTION =
   "Find what you copied earlier. Keep the replies, links and snippets you reuse in Packs.";

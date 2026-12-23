@@ -45,8 +45,10 @@ export default function GumpliLanding({ contactEmail, price, gift = null }: { co
   const paused = motionPaused || reducedMotion || hidden;
 
   const startCheckout = async (claimGift = false) => {
-    const directUrl = process.env.NEXT_PUBLIC_GUMPLI_CHECKOUT_URL;
-    if (directUrl && !claimGift) {
+    const storeUrl = process.env.NEXT_PUBLIC_GUMPLI_STORE_URL;
+    const checkoutUrl = claimGift ? undefined : process.env.NEXT_PUBLIC_GUMPLI_CHECKOUT_URL;
+    const directUrl = storeUrl || checkoutUrl;
+    if (directUrl) {
       window.location.assign(directUrl);
       return;
     }
