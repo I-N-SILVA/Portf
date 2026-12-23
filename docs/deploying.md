@@ -12,7 +12,20 @@ Workers Static Assets for the share card, video, thumbnails and app bundles.
    `STRIPE_SECRET_KEY`, `GUMPLI_DOWNLOAD_SECRET` and `GUMPLI_DMG_URL` as Worker
    secrets. Preserve the download secret so existing signed links and licence
    references still work. The Netlify Secrets Controller returns masked values.
-   Set the originals from the team's secret store.
+   Set the originals from the team's secret store. If the original download
+   signer is unavailable, first confirm all completed Gumpli sessions in Stripe
+   and preserve their existing support references from the still-working
+   original receipt endpoint. Put only a JSON map of one-way
+   `gumpliLicenceLookupKey` hashes to references in the encrypted
+   `GUMPLI_LEGACY_LICENCES` Worker secret, then rotate the separate download
+   signer. Do not store raw session IDs, customer emails or tokens. This
+   enables stable future support references independent of key rotation.
+   Reconcile new completed sessions immediately before and after cutover while
+   the old receipt host is available. Existing 24-hour download tokens need a
+   refreshed receipt after a signer rotation. Verify original references on
+   the new host without consuming another coupon or payment. Create a separate
+   restricted Stripe key for the new Worker and keep the old key active until
+   verified cutover and rollback window.
    If checkout is still on the original host, set
    `NEXT_PUBLIC_GUMPLI_STORE_URL=https://iamnsilva.me/gumpli#lifetime` when
    building the workers.dev preview. Clear it in the custom-domain build.
