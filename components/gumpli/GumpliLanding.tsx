@@ -8,6 +8,7 @@ import ParallaxStripSlider, { type Slide } from "@/components/ui/parallax-strip-
 import { FilmWipeIn, FilmWipeOut } from "@/components/shaft/FilmWipe";
 import { track } from "@/lib/analytics";
 import type { GumpliPrice } from "@/lib/gumpli/pricing";
+import { previewStoreRedirect } from "@/lib/gumpli/store-redirect";
 import styles from "./gumpli.module.css";
 
 const slides: Slide[] = [
@@ -45,7 +46,7 @@ export default function GumpliLanding({ contactEmail, price, gift = null }: { co
   const paused = motionPaused || reducedMotion || hidden;
 
   const startCheckout = async (claimGift = false) => {
-    const storeUrl = process.env.NEXT_PUBLIC_GUMPLI_STORE_URL;
+    const storeUrl = previewStoreRedirect(process.env.NEXT_PUBLIC_GUMPLI_STORE_URL, window.location.origin);
     const checkoutUrl = claimGift ? undefined : process.env.NEXT_PUBLIC_GUMPLI_CHECKOUT_URL;
     const directUrl = storeUrl || checkoutUrl;
     if (directUrl) {
@@ -185,7 +186,15 @@ export default function GumpliLanding({ contactEmail, price, gift = null }: { co
           <h2 id="access-title">Need help or have a question?</h2><p>Email Ian with your Mac model and macOS version.<br />He’ll help you get sorted.</p><a className={styles.primaryButton} href={emailHref} {...track("gumpli-alpha-click", { location: "footer-cta" })}>Email Ian for support</a><span className={styles.accessNote}>Opens your email app.</span>
         </section>
       </main>
-      <footer className={styles.footer}><Link href="/" className={styles.textLink}><ArrowLeft size={14} /> Back to Ian Silva</Link><span>Gumpli · Good stuff sticks.</span><nav aria-label="Gumpli details" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}><Link href="/gumpli/compare">Compare</Link><Link href="/gumpli/licence">Licence</Link><Link href="/gumpli/refunds">14-day refunds</Link><Link href="/gumpli/privacy">Privacy</Link></nav></footer>
+      <footer className={styles.footer}>
+        <Link href="/" className={styles.textLink}><ArrowLeft size={14} /> Back to Ian Silva</Link>
+        <span>Gumpli · Good stuff sticks.</span>
+        <nav aria-label="Gumpli details" style={{ display: "flex", gap: 16, flexWrap: "wrap" }}><Link href="/gumpli/compare">Compare</Link><Link href="/gumpli/licence">Licence</Link><Link href="/gumpli/refunds">14-day refunds</Link><Link href="/gumpli/privacy">Privacy</Link></nav>
+        <a href="https://openlaunch.co" target="_blank" rel="noopener" title="Featured on OpenLaunch · weekly product launches" className={styles.directoryBadge}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/gumpli/openlaunch-badge.webp" alt="Featured on OpenLaunch" width={541} height={151} loading="lazy" />
+        </a>
+      </footer>
 
       <dialog ref={dialog} onKeyDown={containDemoFocus} className={styles.demoDialog} aria-labelledby="gumpli-demo-title" onClose={() => { video.current?.pause(); setDemoOpen(false); }} onClick={(event) => { if (event.target === event.currentTarget) closeDemo(); }}>
         <div className={styles.demoDialogInner}>

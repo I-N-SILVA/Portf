@@ -93,7 +93,24 @@ jobs:
           retention-days: 7
 
 
-  # Drives a real browser over the pages a stranger can reach. This is the
+  # Build and exercise the actual Cloudflare runtime without production secrets
+  # or deployment. This catches differences a Next.js-only build cannot see.
+  cloudflare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build OpenNext Worker
+        env:
+          NEXT_PUBLIC_SITE_URL: https://iamnsilva.me
+          NEXT_PUBLIC_GUMPLI_STORE_URL: ""
+        run: npm run build:cloudflare
+      - name: Smoke test local workerd
+        run: npm run check:cloudflare
 
   # Applies every migration to a throwaway Postgres, so a broken or
   # out-of-order file fails here rather than against the live project.

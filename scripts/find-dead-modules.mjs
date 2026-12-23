@@ -20,6 +20,7 @@ const SKIP_DIRS = new Set(["node_modules", ".next", ".git", "public"]);
 // Config and ambient declaration files aren't imported by anything by design.
 const ALWAYS_LIVE = new Set([
   "next.config.ts",
+  "open-next.config.ts", // OpenNext loads this configuration by convention.
   "next-env.d.ts",
   "tailwind.config.ts",
   "postcss.config.mjs",

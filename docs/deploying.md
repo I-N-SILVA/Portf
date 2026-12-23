@@ -17,7 +17,10 @@ Workers Static Assets for the share card, video, thumbnails and app bundles.
    `NEXT_PUBLIC_GUMPLI_STORE_URL=https://iamnsilva.me/gumpli#lifetime` when
    building the workers.dev preview. Clear it in the custom-domain build.
 3. Run `npm ci`, `npm run build:cloudflare` and `npm run deploy:cloudflare`.
-   Use `npm run preview:cloudflare` to check a built release locally.
+   Use `npm run preview:cloudflare` to check a built release locally. In a clean
+   checkout without local credential files, `npm run check:cloudflare` runs a
+   local workerd smoke test with disposable signing inputs. CI runs it without
+   secrets or a deployment.
 4. Verify a normal page, the Gumpli page and campaign image with a social crawler
    user agent, the legacy share-image redirect, the Stripe handoff, and the
    protected download route. The current portfolio form submits through the

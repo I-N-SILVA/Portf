@@ -23,6 +23,7 @@
     "check:gumpli": "node scripts/verify-gumpli.mjs",
     "build:cloudflare": "CLOUDFLARE_BUILD=1 opennextjs-cloudflare build",
     "preview:cloudflare": "wrangler dev",
+    "check:cloudflare": "node scripts/check-cloudflare.mjs",
     "deploy:cloudflare": "wrangler deploy"
   },
   "dependencies": {
