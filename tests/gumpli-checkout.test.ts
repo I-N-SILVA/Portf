@@ -5,18 +5,23 @@ vi.mock("server-only", () => ({}));
 import {
   GUMPLI_CURRENCY,
   deriveGumpliLicenceCode,
+  gumpliLicenceLookupKey,
   signGumpliDownloadToken,
   verifyGumpliDownloadToken,
 } from "@/lib/gumpli/checkout";
 
 describe("gumpli checkout helpers", () => {
   const originalSecret = process.env.GUMPLI_DOWNLOAD_SECRET;
+  const originalLegacy = process.env.GUMPLI_LEGACY_LICENCES;
 
   beforeEach(() => {
     process.env.GUMPLI_DOWNLOAD_SECRET = "test-gumpli-signing-secret";
+    delete process.env.GUMPLI_LEGACY_LICENCES;
   });
 
   afterEach(() => {
+    if (originalLegacy === undefined) delete process.env.GUMPLI_LEGACY_LICENCES;
+    else process.env.GUMPLI_LEGACY_LICENCES = originalLegacy;
     if (originalSecret === undefined) {
       delete process.env.GUMPLI_DOWNLOAD_SECRET;
     } else {
@@ -54,5 +59,22 @@ describe("gumpli checkout helpers", () => {
     expect(a).toBe(b);
     expect(a).not.toBe(c);
     expect(a).toMatch(/^GUMP-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/);
+  });
+  it("preserves old references when changing the download signer", () => {
+    const session = "cs_test_existing";
+    const legacy = deriveGumpliLicenceCode(session);
+    process.env.GUMPLI_LEGACY_LICENCES = JSON.stringify({ [gumpliLicenceLookupKey(session)]: legacy });
+    const future = deriveGumpliLicenceCode("cs_test_new");
+    process.env.GUMPLI_DOWNLOAD_SECRET = "replacement-secret";
+    expect(deriveGumpliLicenceCode(session)).toBe(legacy);
+    expect(deriveGumpliLicenceCode("cs_test_new")).toBe(future);
+    expect(future).toMatch(/^GUMP-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/);
+  });
+
+  it("fails closed on invalid legacy maps and stored references", () => {
+    process.env.GUMPLI_LEGACY_LICENCES = "[]";
+    expect(() => deriveGumpliLicenceCode("cs_test_existing")).toThrow();
+    process.env.GUMPLI_LEGACY_LICENCES = JSON.stringify({ [gumpliLicenceLookupKey("cs_test_existing")]: "bad" });
+    expect(() => deriveGumpliLicenceCode("cs_test_existing")).toThrow();
   });
 });
