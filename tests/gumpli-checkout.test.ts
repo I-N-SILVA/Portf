@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { createHmac } from "node:crypto";
 
 vi.mock("server-only", () => ({}));
 
@@ -34,21 +35,28 @@ describe("gumpli checkout helpers", () => {
   });
 
   it("signs and verifies a valid download token", () => {
-    const token = signGumpliDownloadToken("cs_test_123", "buyer@example.com", 3600);
+    const token = signGumpliDownloadToken("cs_test_123", 3600);
     const payload = verifyGumpliDownloadToken(token);
     expect(payload).not.toBeNull();
     expect(payload?.sid).toBe("cs_test_123");
-    expect(payload?.email).toBe("buyer@example.com");
+    expect(JSON.parse(Buffer.from(token.split(".")[0], "base64url").toString())).not.toHaveProperty("email");
+  });
+
+  it("still accepts legacy signed links but discards the embedded email", () => {
+    const legacy = Buffer.from(JSON.stringify({ sid: "cs_test_legacy", email: "test@example.invalid", exp: Math.floor(Date.now() / 1000) + 60 })).toString("base64url");
+    const sig = createHmac("sha256", process.env.GUMPLI_DOWNLOAD_SECRET!).update(legacy).digest("base64url");
+    expect(verifyGumpliDownloadToken(`${legacy}.${sig}`)).toMatchObject({ sid: "cs_test_legacy" });
+    expect(verifyGumpliDownloadToken(`${legacy}.${sig}`)).not.toHaveProperty("email");
   });
 
   it("rejects tampered or expired download tokens", () => {
-    const token = signGumpliDownloadToken("cs_test_123", null, 3600);
+    const token = signGumpliDownloadToken("cs_test_123", 3600);
     const tampered = `${token.slice(0, -1)}${token.endsWith("a") ? "b" : "a"}`;
     expect(verifyGumpliDownloadToken(tampered)).toBeNull();
     expect(verifyGumpliDownloadToken("malformed")).toBeNull();
     expect(verifyGumpliDownloadToken(null)).toBeNull();
 
-    const expired = signGumpliDownloadToken("cs_test_123", null, -10);
+    const expired = signGumpliDownloadToken("cs_test_123", -10);
     expect(verifyGumpliDownloadToken(expired)).toBeNull();
   });
 

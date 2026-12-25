@@ -1,10 +1,12 @@
 // Exercise the actual OpenNext Worker on local workerd with disposable inputs.
 // Never load real Stripe/Supabase secrets or fetch a real DMG here.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { createHmac, randomBytes } from "node:crypto";
+import { spawn, spawnSync } from "node:child_process";
+import { createHmac, createHash, randomBytes, randomUUID } from "node:crypto";
 import { createServer } from "node:net";
-import { readdir } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 const localSecretFiles = (await readdir(".")).filter(
@@ -24,24 +26,45 @@ const canonical = "https://iamnsilva.me";
 const secret = randomBytes(32).toString("hex");
 const testDmg = "https://download.invalid/gumpli-test.dmg";
 
+// Disposable local D1, independent of production configuration and real credentials.
+const localDir = await mkdtemp(join(tmpdir(), "gumpli-download-ledger-"));
+const configPath = join(localDir, "wrangler.json");
+const persistPath = join(localDir, "state");
+const dbName = "gumpli-downloads-local";
+const config = JSON.parse(await readFile("wrangler.jsonc", "utf8"));
+config.main = resolve(config.main);
+config.assets.directory = resolve(config.assets.directory);
+config.d1_databases = [{ binding: "GUMPLI_DOWNLOAD_LEDGER", database_name: dbName, database_id: randomUUID(), remote: false }];
+await writeFile(configPath, JSON.stringify(config));
+const localEnv = {
+  PATH: process.env.PATH,
+  HOME: process.env.HOME,
+  TMPDIR: process.env.TMPDIR,
+  CI: "1",
+  WRANGLER_SEND_METRICS: "false",
+  CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: "false",
+};
+function executeLocalD1(args) {
+  const result = spawnSync("./node_modules/.bin/wrangler", [
+    "d1", "execute", dbName, "--config", configPath, "--local", "--persist-to", persistPath, "--json", ...args,
+  ], { env: localEnv, encoding: "utf8", timeout: 30000 });
+  if (result.error || result.status !== 0) throw new Error("Disposable D1 command failed: " + (result.stderr || result.error?.message || result.status));
+  return JSON.parse(result.stdout);
+}
+try {
+  executeLocalD1(["--file", resolve("d1/gumpli-downloads/0001_download_starts.sql")]);
+} catch (error) {
+  await rm(localDir, { recursive: true, force: true });
+  throw error;
+}
 // Only a local Worker; the test download path is never followed.
 const worker = spawn("./node_modules/.bin/wrangler", [
-  "dev", "--local", "--ip", "127.0.0.1", "--port", String(port),
+  "dev", "--config", configPath, "--local", "--persist-to", persistPath, "--ip", "127.0.0.1", "--port", String(port),
   "--show-interactive-dev-session=false",
   "--var", `GUMPLI_DOWNLOAD_SECRET:${secret}`,
   "--var", `GUMPLI_DMG_URL:${testDmg}`,
   "--var", `NEXT_PUBLIC_SITE_URL:${canonical}`,
-], {
-  env: {
-    PATH: process.env.PATH,
-    HOME: process.env.HOME,
-    TMPDIR: process.env.TMPDIR,
-    CI: "1",
-    WRANGLER_SEND_METRICS: "false",
-    CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: "false",
-  },
-  stdio: ["ignore", "pipe", "pipe"],
-});
+], { env: localEnv, stdio: ["ignore", "pipe", "pipe"] });
 let logs = "";
 const appendLog = (data) => { logs = (logs + String(data)).slice(-10000).replaceAll(secret, "[local test value]"); };
 worker.stdout.on("data", appendLog);
@@ -53,8 +76,8 @@ const get = (path, options = {}) => fetch(base + path, {
   signal: AbortSignal.timeout(15000),
   ...options,
 });
-function sign(exp) {
-  const payload = Buffer.from(JSON.stringify({ sid: "cs_test_smoke", email: null, exp })).toString("base64url");
+function sign(exp, sid = "cs_test_smoke") {
+  const payload = Buffer.from(JSON.stringify({ sid, email: null, exp })).toString("base64url");
   return `${payload}.${createHmac("sha256", secret).update(payload).digest("base64url")}`;
 }
 
@@ -117,10 +140,33 @@ try {
   for (const token of ["", "bad-token", sign(now - 10), valid.slice(0, -1) + (valid.endsWith("a") ? "b" : "a")]) {
     assert.equal((await get(`/api/gumpli/download?token=${token}`)).status, 403, "Invalid download token must fail closed");
   }
-  console.log("Cloudflare local runtime smoke passed: homepage, OG, badge, media, redirects, private routes, and offline checkout/download guards.");
+  // Synthetic live-shaped ID signed with a disposable key. No Stripe request,
+  // no actual checkout, no external asset. Two GETs, one distinct session.
+  const fakeLive = "cs_live_local_smoke_only";
+  const liveToken = sign(now + 600, fakeLive);
+  for (let i = 0; i < 2; i++) {
+    assert.equal((await get(`/api/gumpli/download?token=${liveToken}`)).status, 302);
+  }
+  assert.equal((await get(`/api/gumpli/download?token=${liveToken}`, { method: "HEAD" })).status, 302);
+  assert.equal((await get(`/api/gumpli/download?token=${liveToken}`, { headers: { "sec-purpose": "prefetch" } })).status, 302);
+  assert.equal((await get(`/api/gumpli/download?token=${sign(now - 10, fakeLive)}`)).status, 403);
+  // Close the local worker before querying the same disposable sqlite persistence.
+  // waitUntil tasks settle before shutdown under normal request lifecycle.
+  await delay(500);
+  worker.kill("SIGTERM");
+  if (worker.exitCode === null && worker.signalCode === null) await new Promise((resolve) => worker.once("exit", resolve));
+  const result = executeLocalD1(["--command", "SELECT checkout_key, version, start_count FROM gumpli_download_starts"]);
+  assert.equal(result[0].results.length, 1, "One distinct live-shaped checkout only");
+  assert.equal(result[0].results[0].checkout_key, createHash("sha256").update(`gumpli-licence-v2:${fakeLive}`).digest("hex"));
+  assert.equal(result[0].results[0].start_count, 2, "Two authorized GET starts; HEAD, prefetch, invalid and test requests excluded");
+  console.log("Cloudflare local runtime smoke passed: homepage, OG, badge, media, redirects, private routes, offline checkout/download guards and real local D1 ledger.");
 } catch (error) {
   console.error(logs);
   throw error;
 } finally {
-  worker.kill("SIGTERM");
+  if (worker.exitCode === null && worker.signalCode === null) {
+    worker.kill("SIGTERM");
+    if (worker.exitCode === null && worker.signalCode === null) await new Promise((resolve) => worker.once("exit", resolve));
+  }
+  await rm(localDir, { recursive: true, force: true });
 }

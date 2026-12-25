@@ -47,7 +47,7 @@ export default async function GumpliSuccessPage({
         customerEmail = session.customer_details?.email ?? null;
         isGift = session.amount_total === 0;
         licenceCode = deriveGumpliLicenceCode(session.id);
-        const token = signGumpliDownloadToken(session.id, customerEmail);
+        const token = signGumpliDownloadToken(session.id);
         downloadPath = `/api/gumpli/download?token=${encodeURIComponent(token)}`;
       }
     } catch {

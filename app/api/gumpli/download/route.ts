@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { verifyGumpliDownloadToken } from "@/lib/gumpli/checkout";
+import { scheduleDownloadStart } from "@/lib/gumpli/download-ledger";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,5 +32,6 @@ export async function GET(request: NextRequest) {
 
   const response = NextResponse.redirect(dmgUrl, 302);
   response.headers.set("Cache-Control", "no-store");
+  scheduleDownloadStart(payload.sid, request.method, request.headers);
   return response;
 }

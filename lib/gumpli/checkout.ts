@@ -10,7 +10,6 @@ export const GUMPLI_DMG_SHA256 =
 
 export interface GumpliDownloadPayload {
   sid: string;
-  email: string | null;
   exp: number;
 }
 
@@ -31,16 +30,15 @@ function signPayload(encodedPayload: string, secret: string): string {
 
 /**
  * Mints a short-lived HMAC-signed token authorizing a paid buyer to fetch the
- * Gumpli DMG without exposing the underlying storage URL.
+ * Gumpli DMG via the protected redirect. Never embed email in the token;
+ * older signed tokens with an email field still verify, but it is ignored.
  */
 export function signGumpliDownloadToken(
   sessionId: string,
-  email: string | null,
   ttlSeconds = 86400,
 ): string {
   const payload: GumpliDownloadPayload = {
     sid: sessionId,
-    email,
     exp: Math.floor(Date.now() / 1000) + ttlSeconds,
   };
   const encoded = Buffer.from(JSON.stringify(payload), "utf8").toString(
@@ -89,7 +87,6 @@ export function verifyGumpliDownloadToken(
     if (parsed.exp <= Math.floor(Date.now() / 1000)) return null;
     return {
       sid: parsed.sid,
-      email: typeof parsed.email === "string" ? parsed.email : null,
       exp: parsed.exp,
     };
   } catch {

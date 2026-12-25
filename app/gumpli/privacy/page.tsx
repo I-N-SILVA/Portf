@@ -16,7 +16,7 @@ export default function GumpliPrivacyPage() {
       eyebrow="Privacy"
       title={<>Your clipboard <em>stays yours.</em></>}
       lede="What the Gumpli app keeps, what this website and checkout collect, and who to ask."
-      updated="19 December 2026"
+      updated="25 December 2026"
     >
       <h2>The Mac app</h2>
       <ul>
@@ -32,7 +32,7 @@ export default function GumpliPrivacyPage() {
       <ul>
         <li><strong>Payments</strong> are handled by Stripe. Stripe receives your email and payment details. We receive your email, the amount and the order reference, never your card number.</li>
         <li><strong>Analytics</strong> on this site use Umami, which is cookieless and doesn’t track you across sites.</li>
-        <li><strong>The download</strong> is served from Cloudflare. Your download link expires after 24 hours.</li>
+        <li><strong>The download</strong> is served from Cloudflare. Your download link expires after 24 hours. To help us understand delivery and provide support, the website may keep a pseudonymous order reference, installer version, first and last download request times and a count of authorised download requests. We do not record your clipboard, device ID or email in this download log. The log does not tell us whether the app was installed or used.</li>
         <li>The website never reads your clipboard. The demo uses sample content.</li>
       </ul>
 
