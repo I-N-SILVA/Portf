@@ -10,6 +10,7 @@
   "keep_names": false,
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [{ "pattern": "iamnsilva.me/*", "zone_name": "iamnsilva.me" }],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
