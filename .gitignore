@@ -24,3 +24,8 @@ supabase/.temp/
 
 # Scratch screenshots from local verification runs.
 shots/
+
+# Cloudflare local builds and secrets
+.open-next/
+.wrangler/
+.dev.vars*

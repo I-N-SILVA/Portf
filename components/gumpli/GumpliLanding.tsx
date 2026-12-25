@@ -8,6 +8,7 @@ import ParallaxStripSlider, { type Slide } from "@/components/ui/parallax-strip-
 import { FilmWipeIn, FilmWipeOut } from "@/components/shaft/FilmWipe";
 import { track } from "@/lib/analytics";
 import type { GumpliPrice } from "@/lib/gumpli/pricing";
+import { previewStoreRedirect } from "@/lib/gumpli/store-redirect";
 import styles from "./gumpli.module.css";
 
 const slides: Slide[] = [
@@ -45,8 +46,10 @@ export default function GumpliLanding({ contactEmail, price, gift = null }: { co
   const paused = motionPaused || reducedMotion || hidden;
 
   const startCheckout = async (claimGift = false) => {
-    const directUrl = process.env.NEXT_PUBLIC_GUMPLI_CHECKOUT_URL;
-    if (directUrl && !claimGift) {
+    const storeUrl = previewStoreRedirect(process.env.NEXT_PUBLIC_GUMPLI_STORE_URL, window.location.origin);
+    const checkoutUrl = claimGift ? undefined : process.env.NEXT_PUBLIC_GUMPLI_CHECKOUT_URL;
+    const directUrl = storeUrl || checkoutUrl;
+    if (directUrl) {
       window.location.assign(directUrl);
       return;
     }
